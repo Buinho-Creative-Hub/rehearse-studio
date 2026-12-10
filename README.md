@@ -11,3 +11,11 @@ Editor simples tipo motor de jogos para a candidatura REHEARSE (KA220-VET, AE Al
 Online: https://vr.buinho.pt (also https://buinho-creative-hub.github.io/rehearse-studio/) — open it in the Meta Quest browser and press «Entrar em VR».
 
 3D models: Kenney Furniture Kit (CC0). Engine: three.js (MIT). Prototype by Buinho FabLab, Messejana, for the REHEARSE Erasmus+ KA220-VET proposal.
+
+## v0.2.2 — agarrar nos óculos (10 Dez 2026)
+- Agarrar com o botão lateral **ou** com o gatilho. Manter carregado = transportar e largar ao soltar; clique rápido = o objeto fica na mão até ao clique seguinte (útil com as mãos/pinça, sem comandos).
+- Seleção tolerante: objeto perto da mão (25 cm) ou num cone de ~7° à volta do raio — objetos pequenos (leite, chávena) já não exigem pontaria exata.
+- Retorno: o raio fica verde e o objeto brilha a verde quando se pode agarrar, com vibração curta no comando; o raio encurta até ao que aponta.
+- Objetos dentro de um contentor fechado que ainda tem de ser aberto (leite no frigorífico) só se agarram depois de abrir. Num passo «tocar» num contentor (ligar o micro-ondas), apontar para ele toca-o em vez de tirar o que está lá dentro.
+- Objetos fora do passo podem ser agarrados livremente e pousam onde se largam, sem contar como erro.
+- Correção: a ligação «objeto dentro de contentor» (campo `in`) mantém-se no cenário.
