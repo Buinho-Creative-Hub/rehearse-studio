@@ -194,6 +194,11 @@ textarea.in{resize:vertical;min-height:54px}
 .dlg h2{margin:0 0 6px;font-size:20px}
 .dlg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .dlg textarea{height:140px;font:12px/1.4 ui-monospace,monospace}
+.it{position:relative}
+.it .x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:6px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.it.imp{display:grid;place-items:center;min-height:104px;border:1.5px dashed #5b6475;background:#23272e;color:#dfe5ef;font-weight:600;cursor:pointer}
+.ff{display:block;margin:10px 0 4px}
+.ck{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}
 </style>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
   <div class="box">
@@ -213,7 +218,26 @@ textarea.in{resize:vertical;min-height:54px}
   </div>
 </div>
 
+<div class="dlg" id="imp" role="dialog" aria-modal="true" aria-labelledby="impT">
+  <div class="box">
+    <h2 id="impT" data-t="impT">Importar objeto 3D</h2>
+    <p class="muted" data-t="impHelp"></p>
+    <label class="muted ff" for="iFile" data-t="impFile">Ficheiro 3D</label>
+    <input class="in" type="file" id="iFile" accept=".obj,.stl,.glb,.gltf">
+    <label class="muted ff" for="iName" data-t="impName">Nome do objeto</label>
+    <input class="in" id="iName" maxlength="40">
+    <div style="display:flex;gap:12px">
+      <div style="flex:1"><label class="muted ff" for="iH" data-t="impH">Altura real (cm)</label><input class="in" type="number" id="iH" min="1" max="400" value="20"></div>
+      <div style="flex:1"><label class="muted ff" for="iCol" data-t="impCol">Cor</label><input class="in" type="color" id="iCol" value="#d0d6e2" style="height:36px;padding:2px"></div>
+    </div>
+    <label class="ck"><input type="checkbox" id="iUp"><span data-t="impUp"></span></label>
+    <label class="ck"><input type="checkbox" id="iGrab" checked><span data-t="impGrab"></span></label>
+    <label class="ck"><input type="checkbox" id="iCont"><span data-t="impCont"></span></label>
+    <div class="acts"><span class="sp"></span><button class="tb" id="iClose" data-t="cancel">Cancelar</button><button class="tb on" id="iOk" data-t="impOk">Importar</button></div>
+    <p class="muted" id="iMsg" aria-live="polite"></p>
+  </div>
+</div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
-<script type="module" src="./app.js?v=0.2.2"></script>
+<script type="module" src="./app.js?v=0.3"></script>
 </body>
 </html>

@@ -19,3 +19,9 @@ Online: https://vr.buinho.pt (also https://buinho-creative-hub.github.io/rehears
 - Objetos dentro de um contentor fechado que ainda tem de ser aberto (leite no frigorífico) só se agarram depois de abrir. Num passo «tocar» num contentor (ligar o micro-ondas), apontar para ele toca-o em vez de tirar o que está lá dentro.
 - Objetos fora do passo podem ser agarrados livremente e pousam onde se largam, sem contar como erro.
 - Correção: a ligação «objeto dentro de contentor» (campo `in`) mantém-se no cenário.
+
+## v0.3 — objetos 3D da turma (10 Dez 2026)
+- Separador «Da turma» na biblioteca, com o botão «+ Importar 3D»: aceita OBJ, STL e GLB (Tinkercad, Blender, digitalização com o telemóvel), até 20 MB e 150 000 triângulos.
+- Ao importar: nome, altura real em cm (a escala é acertada sozinha), cor para OBJ/STL sem cor, «rodar para ficar de pé» (ligado por defeito no STL, que vem com Z para cima), «pode agarrar-se» e «é um recipiente».
+- Os modelos ficam no IndexedDB do navegador (o cenário em localStorage só guarda a lista). «Ficheiro → Descarregar/Copiar» inclui os modelos em base64 (`lib[].b64`), por isso o ficheiro do cenário leva tudo para outro computador ou para os óculos.
+- Apagar da biblioteca (×) só é possível quando o objeto já não está na cena.
