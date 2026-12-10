@@ -147,6 +147,10 @@ textarea.in{resize:vertical;min-height:54px}
     <div class="k" id="stepK"></div>
     <label class="muted" for="stepText" data-t="instr">Instrução (o que o aluno ouve e lê)</label>
     <textarea class="in" id="stepText"></textarea>
+    <label class="muted" for="stepAct" data-t="act">Ação do aluno</label>
+    <select class="in" id="stepAct"><option value="touch" data-t="aTouch">Tocar</option><option value="open" data-t="aOpen">Abrir</option><option value="carry" data-t="aCarry">Levar para…</option></select>
+    <label class="muted" for="stepTgt" id="stepTgtL" data-t="tgt" hidden>Para onde</label>
+    <select class="in" id="stepTgt" hidden></select>
   </div>
   <div class="sec">
     <div class="k" data-t="support">Nível de apoio</div>

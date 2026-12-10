@@ -6,16 +6,18 @@ import {TransformControls} from 'three/addons/controls/TransformControls.js';
 {
 /* ---------- text ---------- */
 const T={
- pt:{edit:'Editar',play:'Jogar',calm:'Modo calmo',vr:'Entrar nos óculos',file:'Ficheiro',library:'Biblioteca',libHint:'Arrasta um objeto para a cena, ou clica para o pôr no centro.',move:'Mover',rotate:'Rodar',dup:'Duplicar',del:'Apagar',cam:'Vista do aluno',snap:'Pousar na superfície',camE:'Vista do editor',inspector:'Inspetor',selected:'Objeto selecionado',selNone:'Clica num objeto da cena.',addStep:'+ Tornar passo da tarefa',isStep:'É o passo {n} da tarefa',instr:'Instrução (o que o aluno ouve e lê)',support:'Nível de apoio',lv0:'Livre',lv1:'Passo a passo',lv2:'Destaque',lvH0:'Só a instrução. O aluno procura sozinho.',lvH1:'Instrução e um anel no chão à volta do objeto certo.',lvH2:'Instrução, anel e o objeto a brilhar. Depois de 2 tentativas, a ajuda aumenta sozinha.',access:'Acesso',voice:'Ler as instruções em voz alta',scan:'Botão adaptado (varrimento)',calmL:'Modo calmo',task:'Tarefa',taskHint:'clica no texto de um passo para o mudar · para um passo novo: clica num objeto da cena e depois em «Tornar passo da tarefa»',noSteps:'Ainda não há passos. Seleciona um objeto e carrega em «Tornar passo da tarefa».',stepOf:'PASSO {n} DE {m}',well:'Muito bem!',again:'Quase. Tenta outra vez.',done:'Tarefa concluída',doneF:'{m} passos em {s} s · {e} tentativas a mais',restart:'Repetir',back:'Voltar ao editor',swHint:'Espaço: passar ao objeto seguinte · Enter: escolher',loading:'A carregar a cafetaria…',fileHelp:'O cenário guarda-se sozinho neste navegador. Para o passar a outro computador, copia o texto abaixo ou carrega um ficheiro.',copy:'Copiar',saveFile:'Descarregar ficheiro',load:'Carregar ficheiro',apply:'Usar o texto',reset:'Voltar ao exemplo',close:'Fechar',copied:'Copiado.',bad:'Esse texto não é um cenário válido.',applied:'Cenário carregado.',noVR:'Este navegador não abre realidade virtual. Abre esta página no navegador dos óculos Quest.',noHTTPS:'A realidade virtual só funciona em endereços https://. Abre a página com https:// no início.',vrBlocked:'Os óculos não arrancaram aqui. Nesta pré-visualização a realidade virtual pode estar bloqueada: abre a versão publicada no navegador dos óculos.',scnDefault:'Cafetaria da escola · Abrir o balcão',packs:['Cafetaria','Armazém','Decoração'],objects:'objetos',dl:'Se o ficheiro não descarregar, usa «Copiar».'},
- en:{edit:'Edit',play:'Play',calm:'Calm mode',vr:'Enter headset',file:'File',library:'Library',libHint:'Drag an object into the scene, or click to place it in the centre.',move:'Move',rotate:'Rotate',dup:'Duplicate',del:'Delete',cam:'Learner view',snap:'Drop onto surface',camE:'Editor view',inspector:'Inspector',selected:'Selected object',selNone:'Click an object in the scene.',addStep:'+ Make it a task step',isStep:'Step {n} of the task',instr:'Instruction (what the learner hears and reads)',support:'Support level',lv0:'Free',lv1:'Step by step',lv2:'Highlight',lvH0:'Instruction only. The learner searches alone.',lvH1:'Instruction and a ring on the floor around the right object.',lvH2:'Instruction, ring and the object glowing. After 2 tries the help increases by itself.',access:'Access',voice:'Read instructions aloud',scan:'Adapted button (scanning)',calmL:'Calm mode',task:'Task',taskHint:'click a step’s text to change it · for a new step: click an object in the scene, then «Make it a task step»',noSteps:'No steps yet. Select an object and press «Make it a task step».',stepOf:'STEP {n} OF {m}',well:'Well done!',again:'Almost. Try again.',done:'Task complete',doneF:'{m} steps in {s} s · {e} extra tries',restart:'Repeat',back:'Back to editor',swHint:'Space: next object · Enter: choose',loading:'Loading the café…',fileHelp:'The scenario saves itself in this browser. To move it to another computer, copy the text below or load a file.',copy:'Copy',saveFile:'Download file',load:'Load file',apply:'Use the text',reset:'Back to the example',close:'Close',copied:'Copied.',bad:'That text is not a valid scenario.',applied:'Scenario loaded.',noVR:'This browser cannot open virtual reality. Open this page in the Quest headset browser.',noHTTPS:'Virtual reality only works on https:// addresses. Open the page with https:// at the start.',vrBlocked:'The headset did not start here. In this preview VR may be blocked: open the published version in the headset browser.',scnDefault:'School café · Open the counter',packs:['Café','Warehouse','Decor'],objects:'objects',dl:'If the file does not download, use «Copy».'}
+ pt:{edit:'Editar',play:'Jogar',calm:'Modo calmo',vr:'Entrar nos óculos',file:'Ficheiro',library:'Biblioteca',libHint:'Arrasta um objeto para a cena, ou clica para o pôr no centro.',move:'Mover',rotate:'Rodar',dup:'Duplicar',del:'Apagar',cam:'Vista do aluno',snap:'Pousar na superfície',camE:'Vista do editor',inspector:'Inspetor',selected:'Objeto selecionado',selNone:'Clica num objeto da cena.',addStep:'+ Tornar passo da tarefa',isStep:'É o passo {n} da tarefa',instr:'Instrução (o que o aluno ouve e lê)',support:'Nível de apoio',lv0:'Livre',lv1:'Passo a passo',lv2:'Destaque',lvH0:'Só a instrução. O aluno procura sozinho.',lvH1:'Instrução e um anel no chão à volta do objeto certo.',lvH2:'Instrução, anel e o objeto a brilhar. Depois de 2 tentativas, a ajuda aumenta sozinha.',access:'Acesso',voice:'Ler as instruções em voz alta',scan:'Botão adaptado (varrimento)',calmL:'Modo calmo',task:'Tarefa',taskHint:'clica no texto de um passo para o mudar · para um passo novo: clica num objeto da cena e depois em «Tornar passo da tarefa»',noSteps:'Ainda não há passos. Seleciona um objeto e carrega em «Tornar passo da tarefa».',stepOf:'PASSO {n} DE {m}',well:'Muito bem!',again:'Quase. Tenta outra vez.',done:'Tarefa concluída',doneF:'{m} passos em {s} s · {e} tentativas a mais',restart:'Repetir',back:'Voltar ao editor',swHint:'Espaço: passar ao objeto seguinte · Enter: escolher',loading:'A carregar a cafetaria…',fileHelp:'O cenário guarda-se sozinho neste navegador. Para o passar a outro computador, copia o texto abaixo ou carrega um ficheiro.',copy:'Copiar',saveFile:'Descarregar ficheiro',load:'Carregar ficheiro',apply:'Usar o texto',reset:'Voltar ao exemplo',close:'Fechar',copied:'Copiado.',bad:'Esse texto não é um cenário válido.',applied:'Cenário carregado.',noVR:'Este navegador não abre realidade virtual. Abre esta página no navegador dos óculos Quest.',noHTTPS:'A realidade virtual só funciona em endereços https://. Abre a página com https:// no início.',vrBlocked:'Os óculos não arrancaram aqui. Nesta pré-visualização a realidade virtual pode estar bloqueada: abre a versão publicada no navegador dos óculos.',scnDefault:'Cafetaria da escola · Abrir o balcão',packs:['Cafetaria','Armazém','Decoração','Objetos'],act:'Ação do aluno',aTouch:'Tocar',aOpen:'Abrir',aCarry:'Levar para…',tgt:'Para onde',nowTo:'Boa! Agora leva para: {x}',grabHint:'Botão lateral: agarrar · largar no sítio certo',objects:'objetos',dl:'Se o ficheiro não descarregar, usa «Copiar».'},
+ en:{edit:'Edit',play:'Play',calm:'Calm mode',vr:'Enter headset',file:'File',library:'Library',libHint:'Drag an object into the scene, or click to place it in the centre.',move:'Move',rotate:'Rotate',dup:'Duplicate',del:'Delete',cam:'Learner view',snap:'Drop onto surface',camE:'Editor view',inspector:'Inspector',selected:'Selected object',selNone:'Click an object in the scene.',addStep:'+ Make it a task step',isStep:'Step {n} of the task',instr:'Instruction (what the learner hears and reads)',support:'Support level',lv0:'Free',lv1:'Step by step',lv2:'Highlight',lvH0:'Instruction only. The learner searches alone.',lvH1:'Instruction and a ring on the floor around the right object.',lvH2:'Instruction, ring and the object glowing. After 2 tries the help increases by itself.',access:'Access',voice:'Read instructions aloud',scan:'Adapted button (scanning)',calmL:'Calm mode',task:'Task',taskHint:'click a step’s text to change it · for a new step: click an object in the scene, then «Make it a task step»',noSteps:'No steps yet. Select an object and press «Make it a task step».',stepOf:'STEP {n} OF {m}',well:'Well done!',again:'Almost. Try again.',done:'Task complete',doneF:'{m} steps in {s} s · {e} extra tries',restart:'Repeat',back:'Back to editor',swHint:'Space: next object · Enter: choose',loading:'Loading the café…',fileHelp:'The scenario saves itself in this browser. To move it to another computer, copy the text below or load a file.',copy:'Copy',saveFile:'Download file',load:'Load file',apply:'Use the text',reset:'Back to the example',close:'Close',copied:'Copied.',bad:'That text is not a valid scenario.',applied:'Scenario loaded.',noVR:'This browser cannot open virtual reality. Open this page in the Quest headset browser.',noHTTPS:'Virtual reality only works on https:// addresses. Open the page with https:// at the start.',vrBlocked:'The headset did not start here. In this preview VR may be blocked: open the published version in the headset browser.',scnDefault:'School café · Open the counter',packs:['Café','Warehouse','Decor','Objects'],act:'Learner action',aTouch:'Touch',aOpen:'Open',aCarry:'Carry to…',tgt:'Where to',nowTo:'Good! Now take it to: {x}',grabHint:'Side button: grab · release in the right place',objects:'objects',dl:'If the file does not download, use «Copy».'}
 };
 const LIB=[
  ['kitchenCoffeeMachine',0,'Máquina de café','Coffee machine',1.55],['kitchenFridgeSmall',0,'Frigorífico','Fridge'],['kitchenMicrowave',0,'Micro-ondas','Microwave'],['kitchenBlender',0,'Liquidificadora','Blender'],['toaster',0,'Torradeira','Toaster'],['kitchenStove',0,'Fogão','Cooker'],['kitchenSink',0,'Lava-loiça','Sink'],['trashcan',0,'Caixote do lixo','Bin'],['kitchenCabinet',0,'Balcão','Counter'],['kitchenCabinetUpper',0,'Armário de parede','Wall cupboard'],['kitchenBar',0,'Balcão de serviço','Service counter'],['stoolBar',0,'Banco alto','Bar stool'],['tableRound',0,'Mesa','Table'],['chair',0,'Cadeira','Chair'],
  ['bookcaseOpen',1,'Estante','Shelving'],['bookcaseOpenLow',1,'Estante baixa','Low shelving'],['cardboardBoxClosed',1,'Caixa fechada','Closed box'],['cardboardBoxOpen',1,'Caixa aberta','Open box'],['computerScreen',1,'Computador','Computer'],['sideTable',1,'Mesa de apoio','Side table'],['trashcan',1,'Caixote do lixo','Bin'],
- ['pottedPlant',2,'Planta','Plant'],['plantSmall1',2,'Vaso pequeno','Small pot'],['lampRoundFloor',2,'Candeeiro','Floor lamp'],['radio',2,'Rádio','Radio'],['rugRectangle',2,'Tapete','Rug'],['coatRackStanding',2,'Bengaleiro','Coat rack'],['tableCoffee',2,'Mesa baixa','Coffee table']
+ ['pottedPlant',2,'Planta','Plant'],['plantSmall1',2,'Vaso pequeno','Small pot'],['lampRoundFloor',2,'Candeeiro','Floor lamp'],['radio',2,'Rádio','Radio'],['rugRectangle',2,'Tapete','Rug'],['coatRackStanding',2,'Bengaleiro','Coat rack'],['tableCoffee',2,'Mesa baixa','Coffee table'],
+ ['propMilk',3,'Pacote de leite','Milk carton'],['propCup',3,'Chávena','Cup'],['propPlate',3,'Prato','Plate'],['propApple',3,'Maçã','Apple'],['propBottle',3,'Garrafa de água','Water bottle']
 ];
 const NAME={};LIB.forEach(r=>{NAME[r[0]]=[r[2],r[3]]});
 const S=2.1; // kit units -> metres
+const CONT=['kitchenMicrowave','kitchenFridgeSmall','trashcan','cardboardBoxOpen','kitchenSink'];
 let lang='pt';try{lang=localStorage.getItem('rehearse.lang')||'pt'}catch(e){}
 const t=(k,o)=>{let s=(T[lang][k]??T.pt[k]??k);if(o)for(const x in o)s=s.replace('{'+x+'}',o[x]);return s};
 const $=id=>document.getElementById(id);
@@ -34,14 +36,16 @@ function defaultScn(){
  add('kitchenBarEnd',0.45,0,-2.35,Math.PI);
  for(let i=0;i<4;i++)add('stoolBar',0.78+i*0.43,0,-1.95,Math.PI);
  add('trashcan',3.05,0,-3.35,0,1,'bin');
+ add('propCup',1.45,0.45,-3.3,0,1,'cup');o.push({id:'milk',m:'propMilk',in:'fridge',r:0,s:1,name:null});
  add('tableRound',3.3,0.27,-1.2,0);add('pottedPlant',4.4,0,-3.4,0);add('pottedPlant',0.25,0,-0.35,0);add('plantSmall1',2.3,0.45,-3.6,0);add('rugRectangle',2.6,0.051,-0.3,0);
  const P=lang==='pt';
  return {v:1,name:t('scnDefault'),lv:1,voice:true,scan:false,calm:false,objs:o,steps:[
-  {o:'machine',x:P?'Liga a máquina de café':'Turn on the coffee machine'},
-  {o:'fridge',x:P?'Tira o leite do frigorífico':'Take the milk from the fridge'},
-  {o:'micro',x:P?'Aquece o leite no micro-ondas':'Warm the milk in the microwave'},
-  {o:'bar',x:P?'Serve o café no balcão':'Serve the coffee at the counter'},
-  {o:'bin',x:P?'Deita o pacote vazio no lixo':'Put the empty carton in the bin'}]};
+  {o:'machine',a:'touch',x:P?'Liga a máquina de café':'Turn on the coffee machine'},
+  {o:'fridge',a:'open',x:P?'Abre o frigorífico':'Open the fridge'},
+  {o:'milk',a:'carry',t:'micro',x:P?'Leva o leite ao micro-ondas':'Put the milk in the microwave'},
+  {o:'micro',a:'touch',x:P?'Liga o micro-ondas':'Turn on the microwave'},
+  {o:'cup',a:'carry',t:'bar',x:P?'Serve o café no balcão':'Serve the coffee at the counter'},
+  {o:'milk',a:'carry',t:'bin',x:P?'Deita o pacote no lixo':'Put the carton in the bin'}]};
 }
 
 /* ---------- three ---------- */
@@ -65,12 +69,19 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(0.86,1,64),new THREE.MeshBasicM
 const scanRing=new THREE.Mesh(new THREE.RingGeometry(0.86,1,64),new THREE.MeshBasicMaterial({color:0x3d5fc4,transparent:true,depthWrite:false,depthTest:false}));scanRing.renderOrder=11;scanRing.rotation.x=-Math.PI/2;scanRing.visible=false;scene.add(scanRing);
 
 const loader=new GLTFLoader();const cache={};
-function loadM(m){if(!cache[m])cache[m]=fetch('./models/'+m+'.json').then(r=>{if(!r.ok)throw new Error(m+' '+r.status);return r.json()}).then(j=>{const s=atob(j.glb),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return loader.parseAsync(u.buffer,'')}).then(g=>{const sc=g.scene;sc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});const b=new THREE.Box3().setFromObject(sc);return {sc,b}});return cache[m]}
+function propM(m){const k=1/S,g=new THREE.Group(),M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:0.6,...o}),add=(geo,mat,y)=>{const me=new THREE.Mesh(geo,mat);me.position.y=y;me.castShadow=true;me.receiveShadow=true;g.add(me);return me};
+ if(m==='propMilk'){add(new THREE.BoxGeometry(0.075*k,0.19*k,0.075*k),M(0xf5f7fb),0.095*k);add(new THREE.BoxGeometry(0.077*k,0.06*k,0.077*k),M(0x2f6fe0),0.07*k);const r=add(new THREE.BoxGeometry(0.076*k,0.04*k,0.04*k),M(0xf5f7fb),0.205*k);r.rotation.x=Math.PI/4}
+ else if(m==='propCup'){add(new THREE.CylinderGeometry(0.042*k,0.034*k,0.08*k,24),M(0xffffff),0.04*k);const h=add(new THREE.TorusGeometry(0.022*k,0.007*k,8,16),M(0xffffff),0.045*k);h.position.x=0.048*k;add(new THREE.CylinderGeometry(0.075*k,0.065*k,0.012*k,24),M(0xffffff),0.006*k)}
+ else if(m==='propPlate'){add(new THREE.CylinderGeometry(0.12*k,0.09*k,0.02*k,32),M(0xfafafa),0.01*k)}
+ else if(m==='propApple'){add(new THREE.SphereGeometry(0.042*k,20,16),M(0xd7262e,{roughness:0.4}),0.042*k);add(new THREE.CylinderGeometry(0.003*k,0.003*k,0.025*k),M(0x5b3a1e),0.09*k)}
+ else{add(new THREE.CylinderGeometry(0.035*k,0.035*k,0.2*k,20),M(0x5aa9e6,{transparent:true,opacity:0.75}),0.1*k);add(new THREE.CylinderGeometry(0.016*k,0.016*k,0.03*k,12),M(0x1f4fa8),0.215*k)}
+ return Promise.resolve({sc:g,b:new THREE.Box3().setFromObject(g)})}
+function loadM(m){if(m.startsWith('prop'))return cache[m]||(cache[m]=propM(m));if(!cache[m])cache[m]=fetch('./models/'+m+'.json').then(r=>{if(!r.ok)throw new Error(m+' '+r.status);return r.json()}).then(j=>{const s=atob(j.glb),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return loader.parseAsync(u.buffer,'')}).then(g=>{const sc=g.scene;sc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});const b=new THREE.Box3().setFromObject(sc);return {sc,b}});return cache[m]}
 async function makePivot(m){const {sc,b}=await loadM(m);const inner=sc.clone(true);inner.traverse(o=>{if(o.isMesh)o.material=o.material.clone()});const c=b.getCenter(new THREE.Vector3());inner.position.set(-c.x,-b.min.y,-c.z);const p=new THREE.Group();p.add(inner);p.userData.size=b.getSize(new THREE.Vector3());return p}
 
 /* ---------- state ---------- */
-let scn,pivots={},sel=null,mode='edit',learnerCam=false,pack=0;
-const KEY='rehearse.scn.v1';
+let scn,pivots={},sel=null,mode='edit',learnerCam=false,pack=0,selSi=-1;
+const KEY='rehearse.scn.v2';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(scn))}catch(e){}}
 function loadSaved(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1&&Array.isArray(s.objs))return s}catch(e){}return null}
 
@@ -85,7 +96,9 @@ async function addPivot(o){const p=await makePivot(o.m);const s=o.s||1;p.scale.s
  if(o.c&&!o.p){const sz=p.userData.size.clone().multiplyScalar(s);const k=Math.abs(Math.cos(o.r||0))>0.5?(Math.cos(o.r||0)>0?1:-1):1;o.p=[o.c[0]+k*sz.x/2,o.c[1],o.c[2]-k*sz.z/2];delete o.c}
  p.position.fromArray(o.p);p.rotation.y=o.r||0;p.userData.id=o.id;objG.add(p);pivots[o.id]=p;return p}
 async function loadScn(s){scn=s;for(const id in pivots){objG.remove(pivots[id])}pivots={};sel=null;tc.detach();selBox.visible=false;
- await Promise.all(scn.objs.map(addPivot));$('scnName').value=scn.name||'';setOpt();renderSel();renderSteps();save()}
+ const later=scn.objs.filter(o=>o.in&&!o.p);for(const o of later)o.p=[0,0,0];
+ await Promise.all(scn.objs.map(addPivot));
+ for(const o of later){const c=pivots[o.in];if(!c)continue;const b=new THREE.Box3().setFromObject(c),cc=b.getCenter(new THREE.Vector3());const lp=world.worldToLocal(new THREE.Vector3(cc.x,b.min.y+(b.max.y-b.min.y)*0.32,cc.z));pivots[o.id].position.copy(lp);o.p=[+lp.x.toFixed(3),+lp.y.toFixed(3),+lp.z.toFixed(3)];delete o.in}$('scnName').value=scn.name||'';setOpt();renderSel();renderSteps();save()}
 const nm=o=>o.name||(NAME[o.m]?NAME[o.m][lang==='pt'?0:1]:o.m);
 
 /* ---------- camera ---------- */
@@ -120,12 +133,15 @@ view.addEventListener('drop',e=>{e.preventDefault();const d=(e.dataTransfer.getD
 function pivotOf(obj){while(obj&&obj.parent!==objG)obj=obj.parent;return obj&&obj.userData.id}
 function updSelBox(){if(!sel||!pivots[sel]){selBox.visible=false;return}selBox.box.setFromObject(pivots[sel]);selBox.visible=mode==='edit'}
 function select(id){sel=id&&pivots[id]?id:null;if(sel&&mode==='edit')tc.attach(pivots[sel]);else tc.detach();updSelBox();renderSel();renderSteps()}
-function renderSel(){if(!scn)return;const o=sel&&scn.objs.find(x=>x.id===sel);$('selNone').hidden=!!o;$('selBox').hidden=!o;const si=o?scn.steps.findIndex(s=>s.o===o.id):-1;
- if(o){$('selName').value=nm(o);$('selStep').textContent=si>=0?t('isStep',{n:si+1}):t('addStep');$('selStep').disabled=si>=0}
- $('stepSec').hidden=si<0;if(si>=0){$('stepK').textContent=t('stepOf',{n:si+1,m:scn.steps.length});$('stepText').value=scn.steps[si].x}}
+function curSi(){if(!sel)return -1;if(scn.steps[selSi]&&scn.steps[selSi].o===sel)return selSi;return scn.steps.findIndex(s=>s.o===sel)}
+function renderSel(){if(!scn)return;const o=sel&&scn.objs.find(x=>x.id===sel);$('selNone').hidden=!!o;$('selBox').hidden=!o;const si=o?curSi():-1;
+ if(o){$('selName').value=nm(o);$('selStep').textContent=t('addStep');$('selStep').disabled=false}
+ $('stepSec').hidden=si<0;if(si>=0){const st=scn.steps[si];$('stepK').textContent=t('stepOf',{n:si+1,m:scn.steps.length});$('stepText').value=st.x;$('stepAct').value=st.a||'touch';const tg=$('stepTgt');tg.hidden=st.a!=='carry';$('stepTgtL').hidden=st.a!=='carry';tg.innerHTML=scn.objs.filter(x=>x.id!==st.o).map(x=>`<option value="${x.id}">${nm(x).replace(/</g,'&lt;')}</option>`).join('');if(st.t)tg.value=st.t}}
+$('stepAct').addEventListener('change',e=>{const si=curSi();if(si<0)return;const st=scn.steps[si];st.a=e.target.value;if(st.a==='carry'&&!st.t){const f=scn.objs.find(x=>x.id!==st.o);if(f)st.t=f.id}renderSel();save()});
+$('stepTgt').addEventListener('change',e=>{const si=curSi();if(si<0)return;scn.steps[si].t=e.target.value;save()});
 $('selName').addEventListener('input',e=>{const o=scn.objs.find(x=>x.id===sel);if(o){o.name=e.target.value;renderSteps();save()}});
-$('selStep').addEventListener('click',()=>{const o=scn.objs.find(x=>x.id===sel);if(!o||scn.steps.some(s=>s.o===o.id))return;scn.steps.push({o:o.id,x:(lang==='pt'?'Toca em: ':'Touch: ')+nm(o).toLowerCase()});renderSel();renderSteps();save();$('stepText').focus();$('stepText').select()});
-$('stepText').addEventListener('input',e=>{const i=scn.steps.findIndex(s=>s.o===sel);if(i>=0){scn.steps[i].x=e.target.value;const tt=$('steps').querySelector('.tt[data-i="'+i+'"]');if(tt)tt.textContent=e.target.value;save()}});
+$('selStep').addEventListener('click',()=>{const o=scn.objs.find(x=>x.id===sel);if(!o)return;scn.steps.push({o:o.id,a:'touch',x:(lang==='pt'?'Toca em: ':'Touch: ')+nm(o).toLowerCase()});selSi=scn.steps.length-1;renderSel();renderSteps();save();$('stepText').focus();$('stepText').select()});
+$('stepText').addEventListener('input',e=>{const i=curSi();if(i>=0){scn.steps[i].x=e.target.value;const tt=$('steps').querySelector('.tt[data-i="'+i+'"]');if(tt)tt.textContent=e.target.value;save()}});
 let down=null;
 cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
 cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5||tc.dragging)return;down=null;const h=hitAt(e.clientX,e.clientY,[objG]);const id=h?pivotOf(h.object):null;if(mode==='edit')select(id);else choose(id)});
@@ -140,12 +156,13 @@ addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(m
 
 /* ---------- steps ---------- */
 async function renderSteps(){if(!scn)return;const box=$('steps');if(!scn.steps.length){box.innerHTML=`<div class="empty">${t('noSteps')}</div>`;return}
- box.innerHTML=scn.steps.map((s,i)=>{const o=scn.objs.find(x=>x.id===s.o);return `<div class="st${s.o===sel?' on':''}" data-o="${s.o}" tabindex="0" role="button"><span class="n">${i+1}</span><div><div class="tt"></div><div class="ob"></div></div><div class="ar"><button data-a="u" aria-label="up">▲</button><button data-a="d" aria-label="down">▼</button><button data-a="x" aria-label="remove">✕</button></div></div>`}).join('');
- [...box.children].forEach((c,i)=>{const s=scn.steps[i],o=scn.objs.find(x=>x.id===s.o);const tt=c.querySelector('.tt');tt.textContent=s.x;tt.contentEditable='true';tt.spellcheck=true;tt.dataset.i=i;c.querySelector('.ob').textContent=o?nm(o):'?'})}
-$('steps').addEventListener('input',e=>{const tt=e.target.closest('.tt');if(!tt)return;const st=scn.steps[+tt.dataset.i];if(!st)return;st.x=tt.textContent;if(st.o===sel)$('stepText').value=st.x;save()});
+ box.innerHTML=scn.steps.map((s,i)=>{const o=scn.objs.find(x=>x.id===s.o);return `<div class="st${i===curSi()?' on':''}" data-o="${s.o}" data-k="${i}" tabindex="0" role="button"><span class="n">${i+1}</span><div><div class="tt"></div><div class="ob"></div></div><div class="ar"><button data-a="u" aria-label="up">▲</button><button data-a="d" aria-label="down">▼</button><button data-a="x" aria-label="remove">✕</button></div></div>`}).join('');
+ [...box.children].forEach((c,i)=>{const s=scn.steps[i],o=scn.objs.find(x=>x.id===s.o);const tt=c.querySelector('.tt');tt.textContent=s.x;tt.contentEditable='true';tt.spellcheck=true;tt.dataset.i=i;const tg=s.a==='carry'&&scn.objs.find(x=>x.id===s.t);c.querySelector('.ob').textContent=(o?nm(o):'?')+(s.a==='open'?' · '+t('aOpen').toLowerCase():tg?' → '+nm(tg):'')})}
+$('steps').addEventListener('input',e=>{const tt=e.target.closest('.tt');if(!tt)return;const st=scn.steps[+tt.dataset.i];if(!st)return;st.x=tt.textContent;if(+tt.dataset.i===curSi())$('stepText').value=st.x;save()});
 $('steps').addEventListener('keydown',e=>{if(e.target.closest('.tt')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
-$('steps').addEventListener('click',e=>{const c=e.target.closest('.st');if(!c)return;if(e.target.closest('.tt')){sel=c.dataset.o;if(pivots[sel]&&mode==='edit')tc.attach(pivots[sel]);updSelBox();renderSel();[...$('steps').children].forEach(x=>x.classList.toggle('on',x.dataset.o===sel));return}const i=scn.steps.findIndex(s=>s.o===c.dataset.o);const a=e.target.dataset.a;
- if(a==='u'&&i>0)[scn.steps[i-1],scn.steps[i]]=[scn.steps[i],scn.steps[i-1]];else if(a==='d'&&i<scn.steps.length-1)[scn.steps[i+1],scn.steps[i]]=[scn.steps[i],scn.steps[i+1]];else if(a==='x')scn.steps.splice(i,1);else{select(c.dataset.o);return}
+$('steps').addEventListener('click',e=>{const c=e.target.closest('.st');if(!c)return;selSi=+c.dataset.k;if(e.target.closest('.tt')){sel=c.dataset.o;if(pivots[sel]&&mode==='edit')tc.attach(pivots[sel]);updSelBox();renderSel();[...$('steps').children].forEach(x=>x.classList.toggle('on',+x.dataset.k===selSi));return}const i=selSi;const a=e.target.dataset.a;
+ if(a==='u'&&i>0)[scn.steps[i-1],scn.steps[i]]=[scn.steps[i],scn.steps[i-1]];else if(a==='d'&&i<scn.steps.length-1)[scn.steps[i+1],scn.steps[i]]=[scn.steps[i],scn.steps[i+1]];else if(a==='x'){scn.steps.splice(i,1);selSi=-1}else{select(c.dataset.o);return}
+ if(a==='u'&&i>0)selSi=i-1;else if(a==='d'&&i<scn.steps.length-1)selSi=i+1;
  renderSteps();renderSel();save()});
 
 /* ---------- options ---------- */
@@ -158,15 +175,23 @@ $('scnName').addEventListener('input',e=>{scn.name=e.target.value;save()});
 $('bLang').onclick=()=>{lang=lang==='pt'?'en':'pt';try{localStorage.setItem('rehearse.lang',lang)}catch(e){}applyText();if(mode==='play')showStep()};
 
 /* ---------- play ---------- */
-let si=0,tries=0,extra=0,t0=0,finished=false,scanList=[],scanI=0;
+let si=0,tries=0,extra=0,t0=0,finished=false,scanList=[],scanI=0,holding=null,grabC=null;
+const anims=[];
+function doorOf(id){const p=pivots[id];if(!p)return null;if(p.userData.hinge)return p.userData.hinge;let d=null;p.traverse(o=>{if(!d&&o!==p&&/door/i.test(o.name||''))d=o});if(!d)return null;const par=d.parent;par.updateMatrixWorld(true);const b=new THREE.Box3();d.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);b.union(bb)}});const inv=new THREE.Matrix4().copy(par.matrixWorld).invert();b.applyMatrix4(inv);const h=new THREE.Group();h.position.set(b.min.x,0,b.max.z);par.add(h);h.attach(d);p.userData.hinge=h;return h}
+function openDoor(id,open=true){const h=doorOf(id);if(!h)return;anims.push({h,from:h.rotation.y,to:open?-1.9:0,t:0})}
+function propHome(id){const o=scn.objs.find(x=>x.id===id),p=pivots[id];if(!o||!p)return;objG.attach(p);p.position.fromArray(o.p);p.rotation.set(0,o.r||0,0);p.scale.setScalar(o.s||1)}
+function resetWorld(){holding=null;grabC=null;for(const id in pivots){const h=pivots[id].userData.hinge;if(h)h.rotation.y=0;if(/^prop/.test((scn.objs.find(x=>x.id===id)||{}).m||''))propHome(id)}anims.length=0}
+function placeOn(item,tgt){const p=pivots[item],c=pivots[tgt];if(!p||!c)return;objG.attach(p);p.rotation.set(0,0,0);p.scale.setScalar((scn.objs.find(x=>x.id===item)||{}).s||1);const b=new THREE.Box3().setFromObject(c),cc=b.getCenter(new THREE.Vector3());const m=(scn.objs.find(x=>x.id===tgt)||{}).m;const y=CONT.includes(m)?b.min.y+(b.max.y-b.min.y)*(m==='trashcan'?0.55:0.3):b.max.y;p.position.copy(world.worldToLocal(new THREE.Vector3(cc.x,y,cc.z)))}
+function lift(id){const p=pivots[id];if(!p)return;p.position.y+=0.12}
+const stepTarget=s=>s.a==='carry'&&holding===s.o?s.t:s.o;
 let actx=null;function beep(ok){if(scn.calm&&!ok)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=ok?660:300;g.gain.setValueAtTime(0.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(scn.calm?0.05:0.15,actx.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+(ok?0.35:0.25));o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+0.4);if(ok){const o2=actx.createOscillator(),g2=actx.createGain();o2.frequency.value=880;g2.gain.setValueAtTime(0.0001,actx.currentTime+0.12);g2.gain.exponentialRampToValueAtTime(scn.calm?0.04:0.12,actx.currentTime+0.14);g2.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+0.5);o2.connect(g2).connect(actx.destination);o2.start(actx.currentTime+0.12);o2.stop(actx.currentTime+0.55)}}catch(e){}}
 function say(x){if(!scn.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=lang==='pt'?'pt-PT':'en-GB';u.rate=scn.calm?0.85:0.95;speechSynthesis.speak(u)}catch(e){}}
 function setMode(m){mode=m;document.body.classList.toggle('play',m==='play');$('mEdit').classList.toggle('on',m==='edit');$('mPlay').classList.toggle('on',m==='play');grid.visible=m==='edit';
- if(m==='play'){tc.detach();selBox.visible=false;learnerCam?learnerView():playView();startTask()}else{clearHl();ring.visible=false;scanRing.visible=false;if(!learnerCam)editorCam();select(sel)}
+ if(m==='play'){tc.detach();selBox.visible=false;learnerCam?learnerView():playView();startTask()}else{clearHl();ring.visible=false;scanRing.visible=false;resetWorld();if(!learnerCam)editorCam();select(sel)}
  requestAnimationFrame(resize)}
 $('mEdit').onclick=()=>setMode('edit');$('mPlay').onclick=()=>setMode('play');
-function startTask(){if(document.activeElement)document.activeElement.blur();si=0;tries=0;extra=0;finished=false;t0=performance.now();resetScan();showStep()}
-function resetScan(){scanList=[...new Set(scn.steps.map(s=>s.o))].filter(id=>pivots[id]).sort((a,b)=>pivots[a].position.x-pivots[b].position.x);scanI=0;placeScan()}
+function startTask(){if(document.activeElement)document.activeElement.blur();resetWorld();si=0;tries=0;extra=0;finished=false;t0=performance.now();resetScan();showStep()}
+function resetScan(){scanList=[...new Set(scn.steps.flatMap(s=>s.a==='carry'&&s.t?[s.o,s.t]:[s.o]))].filter(id=>pivots[id]).sort((a,b)=>pivots[a].position.x-pivots[b].position.x);scanI=0;placeScan()}
 function scanNext(){if(!scanList.length)return;scanI=(scanI+1)%scanList.length;placeScan()}
 function placeScan(){const p=scan()&&pivots[scanList[scanI]];scanRing.visible=!!p&&mode==='play'&&!finished;if(p)ringAt(scanRing,p,1.25)}
 const scan=()=>scn&&scn.scan;
@@ -178,13 +203,17 @@ function showStep(){const card=$('cR');card.innerHTML='';clearHl();ring.visible=
   card.innerHTML=`<button class="p" id="again">${t('restart')}</button><button id="toEd">${t('back')}</button>`;$('again').onclick=startTask;$('toEd').onclick=()=>setMode('edit');scanRing.visible=false;vrPanel();return}
  const s=scn.steps[si];$('cS').textContent=t('stepOf',{n:si+1,m:scn.steps.length});$('cT').textContent=s.x;$('cF').textContent='';
  $('cD').innerHTML=scn.steps.map((_,i)=>`<span class="${i<si?'d':i===si?'a':''}"></span>`).join('');
- const p=pivots[s.o];const lv=Math.min(2,scn.lv+(tries>=2?1:0));
+ const p=pivots[stepTarget(s)];const lv=Math.min(2,scn.lv+(tries>=2?1:0));
  if(p&&lv>=1){ringAt(ring,p,1);ring.visible=true}
  if(p&&lv>=2){hl=p;p.traverse(o=>{if(o.isMesh&&o.material.emissive)o.material.emissive.setHex(0xf97316)})}
  placeScan();say(s.x);vrPanel()}
-function choose(id){if(mode!=='play'||finished||!scn.steps.length||!id)return;const s=scn.steps[si];
- if(id===s.o){beep(true);$('cF').textContent=t('well');si++;tries=0;if(si>=scn.steps.length){finished=true;setTimeout(showStep,700)}else setTimeout(showStep,700);vrPanel(t('well'))}
- else{tries++;extra++;beep(false);$('cF').textContent=t('again');if(tries===2)showStep();vrPanel(t('again'))}}
+function good(){beep(true);$('cF').textContent=t('well');si++;tries=0;holding=null;grabC=null;if(si>=scn.steps.length){finished=true;setTimeout(showStep,700)}else setTimeout(showStep,700);vrPanel(t('well'))}
+function bad(){tries++;extra++;beep(false);$('cF').textContent=t('again');if(tries===2)showStep();vrPanel(t('again'))}
+function pick(id){holding=id;tries=0;beep(true);const s=scn.steps[si],tg=scn.objs.find(x=>x.id===s.t);const msg=t('nowTo',{x:tg?nm(tg).toLowerCase():''});showStep();$('cF').textContent=msg;vrPanel(msg);say(msg)}
+function choose(id){if(mode!=='play'||finished||!scn.steps.length||!id)return;const s=scn.steps[si],a=s.a||'touch';
+ if(holding&&id===holding)return;
+ if(a==='carry'){if(holding!==s.o){if(id===s.o){if(!grabC)lift(id);pick(id)}else bad()}else{if(id===s.t){placeOn(s.o,s.t);good()}else bad()}return}
+ if(id===s.o){if(a==='open')openDoor(id);good()}else bad()}
 
 /* ---------- VR ---------- */
 const pc=document.createElement('canvas');pc.width=1024;pc.height=360;const ptx=new THREE.CanvasTexture(pc);ptx.colorSpace=THREE.SRGBColorSpace;
@@ -196,7 +225,11 @@ function vrPanel(fb){const g=pc.getContext('2d');g.clearRect(0,0,1024,360);g.fil
  const n=scn.steps.length;for(let i=0;i<n;i++){g.fillStyle=finished||i<si?'#22a06b':i===si?'#f97316':'#d5dbea';g.beginPath();g.arc(512+(i-(n-1)/2)*44,305,14,0,7);g.fill()}ptx.needsUpdate=true}
 const ctrls=[0,1].map(i=>{const c=R.xr.getController(i);const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-4)]),new THREE.LineBasicMaterial({color:0xf97316}));c.add(ln);scene.add(c);
  c.addEventListener('select',()=>{if(scan()){choose(scanList[scanI]);return}const m=new THREE.Matrix4().extractRotation(c.matrixWorld);ray.ray.origin.setFromMatrixPosition(c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(m);const h=ray.intersectObjects([objG],true)[0];choose(h?pivotOf(h.object):null)});
- c.addEventListener('squeeze',()=>{if(scan())scanNext()});return c});
+ c.addEventListener('squeeze',()=>{if(scan())scanNext()});
+ const aim=()=>{const m=new THREE.Matrix4().extractRotation(c.matrixWorld);ray.ray.origin.setFromMatrixPosition(c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(m);return ray.intersectObjects([objG],true).map(h=>pivotOf(h.object)).find(id=>id&&id!==holding)};
+ c.addEventListener('squeezestart',()=>{if(scan()||mode!=='play'||finished)return;const s=scn.steps[si];if(!s||s.a!=='carry'||holding)return;const id=aim();if(id!==s.o){if(id)bad();return}grabC=c;const p=pivots[id];c.attach(p);p.position.set(0,-0.02,-0.12);pick(id)});
+ c.addEventListener('squeezeend',()=>{if(grabC!==c||!holding)return;const s=scn.steps[si];const p=pivots[holding];const id=aim();let ok=id===s.t;if(!ok&&pivots[s.t]){const b=new THREE.Box3().setFromObject(pivots[s.t]).expandByScalar(0.18);ok=b.containsPoint(p.getWorldPosition(new THREE.Vector3()))}grabC=null;if(ok){placeOn(s.o,s.t);good()}else{propHome(holding);holding=null;bad();showStep()}});
+ return c});
 R.xr.addEventListener('sessionstart',()=>{world.position.set(-1.3*S,0,2.55*S);sun.position.set(6,10,6);R.shadowMap.enabled=false;panel.position.set(0,1.75,-1.15);panel.visible=true;if(mode!=='play')setMode('play');else showStep()});
 R.xr.addEventListener('sessionend',()=>{world.position.set(0,0,0);R.shadowMap.enabled=true;panel.visible=false;resize()});
 $('bVR').onclick=()=>{if(!window.isSecureContext){toast(t('noHTTPS'));return}if(!navigator.xr){toast(t('noVR'));return}navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']}).then(async s=>{R.xr.setReferenceSpaceType('local-floor');try{await R.xr.setSession(s)}catch(e){R.xr.setReferenceSpaceType('local');await R.xr.setSession(s)}}).catch(e=>{console.error(e);toast(t('vrBlocked')+' ('+(e&&e.name||'erro')+')')})};
@@ -215,9 +248,9 @@ $('dReset').onclick=async()=>{await loadScn(defaultScn());$('dlgTxt').value=JSON
 
 /* ---------- loop & start ---------- */
 const clock=new THREE.Clock();
-R.setAnimationLoop(()=>{const k=clock.getElapsedTime();if(ring.visible)ring.material.opacity=scn&&scn.calm?0.8:0.55+0.4*Math.sin(k*3);if(scanRing.visible)scanRing.material.opacity=0.9;
+R.setAnimationLoop(()=>{const k=clock.getElapsedTime();for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t=Math.min(1,a.t+0.04);const e=1-Math.pow(1-a.t,3);a.h.rotation.y=a.from+(a.to-a.from)*e;if(a.t>=1)anims.splice(i,1)}if(ring.visible)ring.material.opacity=scn&&scn.calm?0.8:0.55+0.4*Math.sin(k*3);if(scanRing.visible)scanRing.material.opacity=0.9;
  if(hl&&!(scn&&scn.calm)){const v=0.25+0.2*Math.sin(k*3);hl.traverse(o=>{if(o.isMesh&&o.material.emissive)o.material.emissiveIntensity=v})}
  if(!R.xr.isPresenting)orbit.update();R.render(scene,cam)});
-window.REHEARSE={drop:(id,x,y,z)=>{pivots[id].position.set(x,y,z);pivots[id].updateMatrixWorld(true);dropOnSurface(id);return +pivots[id].position.y.toFixed(3)},pos:id=>{const p=pivots[id];if(!p)return null;const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3()).project(cam),r=cv.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height]}};
+window.REHEARSE={choose:id=>choose(id),state:()=>({si,holding,finished}),drop:(id,x,y,z)=>{pivots[id].position.set(x,y,z);pivots[id].updateMatrixWorld(true);dropOnSurface(id);return +pivots[id].position.y.toFixed(3)},pos:id=>{const p=pivots[id];if(!p)return null;const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3()).project(cam),r=cv.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height]}};
 (async()=>{try{applyText();editorCam();resize();await buildRoom();await loadScn(loadSaved()||defaultScn());$('loading').remove();renderLib()}catch(e){const l=$('loading');if(l)l.textContent=(lang==='pt'?'Não foi possível carregar a cena: ':'Could not load the scene: ')+(e&&e.message||e)}})();
 }
