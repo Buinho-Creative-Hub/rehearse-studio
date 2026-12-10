@@ -1,0 +1,13 @@
+# REHEARSE Studio — protótipo v0.1 (9 Dez 2026)
+
+Editor simples tipo motor de jogos para a candidatura REHEARSE (KA220-VET, AE Aljustrel coord.).
+- Editar: biblioteca (Cafetaria/Armazém/Decoração) → arrastar para a cena; mover/rodar/duplicar/apagar; tornar um objeto passo da tarefa e escrever a instrução.
+- Jogar: cartão com o passo, anel/brilho conforme o nível de apoio (Livre/Passo a passo/Destaque; a ajuda sobe sozinha após 2 tentativas), voz (speechSynthesis), modo calmo, varrimento com botão adaptado (Espaço/Enter; nos óculos: squeeze/gatilho), relatório no fim.
+- Óculos: WebXR (immersive-vr, local-floor); o jogador fica atrás do balcão; painel de instruções em 3D; raio do comando para escolher.
+- Técnica: three.js 0.170 (lib/ local), modelos Kenney Furniture Kit (CC0) guardados como JSON com o GLB em base64 e lidos com GLTFLoader.parse (o servidor de artefactos não serve .glb e a CSP bloqueia fetch de data: URIs). Cenário guardado em localStorage (`rehearse.scn.v1`) e exportável em JSON.
+- Artefacto privado: https://claude.ai/artifact/23bSZ6opt2x4YQMMjLyWFE (no iframe dos artefactos a VR pode estar bloqueada; para os Quest é preciso alojar em HTTPS, ex.: GitHub Pages).
+
+## Try it
+Online: https://buinho-creative-hub.github.io/rehearse-studio/ — open it in the Meta Quest browser and press «Entrar em VR».
+
+3D models: Kenney Furniture Kit (CC0). Engine: three.js (MIT). Prototype by Buinho FabLab, Messejana, for the REHEARSE Erasmus+ KA220-VET proposal.

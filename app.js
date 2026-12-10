@@ -1,0 +1,223 @@
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {TransformControls} from 'three/addons/controls/TransformControls.js';
+
+{
+/* ---------- text ---------- */
+const T={
+ pt:{edit:'Editar',play:'Jogar',calm:'Modo calmo',vr:'Entrar nos óculos',file:'Ficheiro',library:'Biblioteca',libHint:'Arrasta um objeto para a cena, ou clica para o pôr no centro.',move:'Mover',rotate:'Rodar',dup:'Duplicar',del:'Apagar',cam:'Vista do aluno',snap:'Pousar na superfície',camE:'Vista do editor',inspector:'Inspetor',selected:'Objeto selecionado',selNone:'Clica num objeto da cena.',addStep:'+ Tornar passo da tarefa',isStep:'É o passo {n} da tarefa',instr:'Instrução (o que o aluno ouve e lê)',support:'Nível de apoio',lv0:'Livre',lv1:'Passo a passo',lv2:'Destaque',lvH0:'Só a instrução. O aluno procura sozinho.',lvH1:'Instrução e um anel no chão à volta do objeto certo.',lvH2:'Instrução, anel e o objeto a brilhar. Depois de 2 tentativas, a ajuda aumenta sozinha.',access:'Acesso',voice:'Ler as instruções em voz alta',scan:'Botão adaptado (varrimento)',calmL:'Modo calmo',task:'Tarefa',taskHint:'clica no texto de um passo para o mudar · para um passo novo: clica num objeto da cena e depois em «Tornar passo da tarefa»',noSteps:'Ainda não há passos. Seleciona um objeto e carrega em «Tornar passo da tarefa».',stepOf:'PASSO {n} DE {m}',well:'Muito bem!',again:'Quase. Tenta outra vez.',done:'Tarefa concluída',doneF:'{m} passos em {s} s · {e} tentativas a mais',restart:'Repetir',back:'Voltar ao editor',swHint:'Espaço: passar ao objeto seguinte · Enter: escolher',loading:'A carregar a cafetaria…',fileHelp:'O cenário guarda-se sozinho neste navegador. Para o passar a outro computador, copia o texto abaixo ou carrega um ficheiro.',copy:'Copiar',saveFile:'Descarregar ficheiro',load:'Carregar ficheiro',apply:'Usar o texto',reset:'Voltar ao exemplo',close:'Fechar',copied:'Copiado.',bad:'Esse texto não é um cenário válido.',applied:'Cenário carregado.',noVR:'Este navegador não abre realidade virtual. Abre esta página no navegador dos óculos Quest.',vrBlocked:'Os óculos não arrancaram aqui. Nesta pré-visualização a realidade virtual pode estar bloqueada: abre a versão publicada no navegador dos óculos.',scnDefault:'Cafetaria da escola · Abrir o balcão',packs:['Cafetaria','Armazém','Decoração'],objects:'objetos',dl:'Se o ficheiro não descarregar, usa «Copiar».'},
+ en:{edit:'Edit',play:'Play',calm:'Calm mode',vr:'Enter headset',file:'File',library:'Library',libHint:'Drag an object into the scene, or click to place it in the centre.',move:'Move',rotate:'Rotate',dup:'Duplicate',del:'Delete',cam:'Learner view',snap:'Drop onto surface',camE:'Editor view',inspector:'Inspector',selected:'Selected object',selNone:'Click an object in the scene.',addStep:'+ Make it a task step',isStep:'Step {n} of the task',instr:'Instruction (what the learner hears and reads)',support:'Support level',lv0:'Free',lv1:'Step by step',lv2:'Highlight',lvH0:'Instruction only. The learner searches alone.',lvH1:'Instruction and a ring on the floor around the right object.',lvH2:'Instruction, ring and the object glowing. After 2 tries the help increases by itself.',access:'Access',voice:'Read instructions aloud',scan:'Adapted button (scanning)',calmL:'Calm mode',task:'Task',taskHint:'click a step’s text to change it · for a new step: click an object in the scene, then «Make it a task step»',noSteps:'No steps yet. Select an object and press «Make it a task step».',stepOf:'STEP {n} OF {m}',well:'Well done!',again:'Almost. Try again.',done:'Task complete',doneF:'{m} steps in {s} s · {e} extra tries',restart:'Repeat',back:'Back to editor',swHint:'Space: next object · Enter: choose',loading:'Loading the café…',fileHelp:'The scenario saves itself in this browser. To move it to another computer, copy the text below or load a file.',copy:'Copy',saveFile:'Download file',load:'Load file',apply:'Use the text',reset:'Back to the example',close:'Close',copied:'Copied.',bad:'That text is not a valid scenario.',applied:'Scenario loaded.',noVR:'This browser cannot open virtual reality. Open this page in the Quest headset browser.',vrBlocked:'The headset did not start here. In this preview VR may be blocked: open the published version in the headset browser.',scnDefault:'School café · Open the counter',packs:['Café','Warehouse','Decor'],objects:'objects',dl:'If the file does not download, use «Copy».'}
+};
+const LIB=[
+ ['kitchenCoffeeMachine',0,'Máquina de café','Coffee machine',1.55],['kitchenFridgeSmall',0,'Frigorífico','Fridge'],['kitchenMicrowave',0,'Micro-ondas','Microwave'],['kitchenBlender',0,'Liquidificadora','Blender'],['toaster',0,'Torradeira','Toaster'],['kitchenStove',0,'Fogão','Cooker'],['kitchenSink',0,'Lava-loiça','Sink'],['trashcan',0,'Caixote do lixo','Bin'],['kitchenCabinet',0,'Balcão','Counter'],['kitchenCabinetUpper',0,'Armário de parede','Wall cupboard'],['kitchenBar',0,'Balcão de serviço','Service counter'],['stoolBar',0,'Banco alto','Bar stool'],['tableRound',0,'Mesa','Table'],['chair',0,'Cadeira','Chair'],
+ ['bookcaseOpen',1,'Estante','Shelving'],['bookcaseOpenLow',1,'Estante baixa','Low shelving'],['cardboardBoxClosed',1,'Caixa fechada','Closed box'],['cardboardBoxOpen',1,'Caixa aberta','Open box'],['computerScreen',1,'Computador','Computer'],['sideTable',1,'Mesa de apoio','Side table'],['trashcan',1,'Caixote do lixo','Bin'],
+ ['pottedPlant',2,'Planta','Plant'],['plantSmall1',2,'Vaso pequeno','Small pot'],['lampRoundFloor',2,'Candeeiro','Floor lamp'],['radio',2,'Rádio','Radio'],['rugRectangle',2,'Tapete','Rug'],['coatRackStanding',2,'Bengaleiro','Coat rack'],['tableCoffee',2,'Mesa baixa','Coffee table']
+];
+const NAME={};LIB.forEach(r=>{NAME[r[0]]=[r[2],r[3]]});
+const S=2.1; // kit units -> metres
+let lang='pt';try{lang=localStorage.getItem('rehearse.lang')||'pt'}catch(e){}
+const t=(k,o)=>{let s=(T[lang][k]??T.pt[k]??k);if(o)for(const x in o)s=s.replace('{'+x+'}',o[x]);return s};
+const $=id=>document.getElementById(id);
+function applyText(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(n=>{n.textContent=t(n.dataset.t)});$('bLang').textContent=lang==='pt'?'EN':'PT';if($('loading'))$('loading').textContent=t('loading');$('tCam').textContent=learnerCam?t('camE'):t('cam');renderTabs();renderLib();renderSel();renderSteps();renderLv()}
+
+/* ---------- default scenario (corner placement of the kit, converted on load) ---------- */
+function defaultScn(){
+ const o=[];let n=0;const add=(m,x,y,z,r=0,sc=1,id,name)=>o.push({id:id||('o'+(n++)),m,c:[x,y,z],r,s:sc,name:name||null});
+ for(let i=0;i<5;i++)add('kitchenCabinet',0.3+i*0.43,0,-3.45,0);
+ for(let i=0;i<4;i++)add('kitchenCabinetUpper',0.3+i*0.5375,0.78,-3.69,0);
+ add('kitchenFridgeSmall',2.5,0,-3.45,0,1,'fridge');
+ add('kitchenMicrowave',0.36,0.45,-3.5,0,1,'micro');
+ add('kitchenCoffeeMachine',1.12,0.45,-3.47,0,1.55,'machine');
+ add('kitchenBlender',1.72,0.45,-3.55,0);add('toaster',2.05,0.45,-3.6,0);
+ for(let i=0;i<4;i++)add('kitchenBar',0.55+i*0.43,0,-2.35,Math.PI,1,i===1?'bar':undefined);
+ add('kitchenBarEnd',0.45,0,-2.35,Math.PI);
+ for(let i=0;i<4;i++)add('stoolBar',0.78+i*0.43,0,-1.95,Math.PI);
+ add('trashcan',3.05,0,-3.35,0,1,'bin');
+ add('tableRound',3.3,0.27,-1.2,0);add('pottedPlant',4.4,0,-3.4,0);add('pottedPlant',0.25,0,-0.35,0);add('plantSmall1',2.3,0.45,-3.6,0);add('rugRectangle',2.6,0.051,-0.3,0);
+ const P=lang==='pt';
+ return {v:1,name:t('scnDefault'),lv:1,voice:true,scan:false,calm:false,objs:o,steps:[
+  {o:'machine',x:P?'Liga a máquina de café':'Turn on the coffee machine'},
+  {o:'fridge',x:P?'Tira o leite do frigorífico':'Take the milk from the fridge'},
+  {o:'micro',x:P?'Aquece o leite no micro-ondas':'Warm the milk in the microwave'},
+  {o:'bar',x:P?'Serve o café no balcão':'Serve the coffee at the counter'},
+  {o:'bin',x:P?'Deita o pacote vazio no lixo':'Put the empty carton in the bin'}]};
+}
+
+/* ---------- three ---------- */
+const cv=$('c'),view=$('view');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('loading').textContent=lang==='pt'?'Este navegador não está a deixar desenhar 3D (WebGL). Experimenta abrir noutro navegador ou ativar a aceleração gráfica.':'This browser is not allowing 3D drawing (WebGL). Try another browser or turn on hardware acceleration.';throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.outputColorSpace=THREE.SRGBColorSpace;R.xr.enabled=true;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x2a2e36);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb8a58c,1.6));
+const sun=new THREE.DirectionalLight(0xfff1dc,2.2);sun.position.set(6,10,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:12,top:10,bottom:-10});sun.shadow.bias=-0.0006;scene.add(sun);
+const world=new THREE.Group();world.scale.setScalar(S);scene.add(world);
+const room=new THREE.Group(),objG=new THREE.Group();world.add(room,objG);
+const grid=new THREE.GridHelper(5,20,0x556070,0x3a414d);grid.position.set(2.5,0.052,-2);world.add(grid);
+const cam=new THREE.PerspectiveCamera(42,1,0.05,100);
+const orbit=new OrbitControls(cam,cv);orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*0.49;
+const tc=new TransformControls(cam,cv);tc.setSize(0.8);scene.add(tc.getHelper());
+tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value){if(snapOn&&tc.mode==='translate')dropOnSurface(sel);syncFromPivot(sel);save()}});
+let snapOn=true;
+function dropOnSurface(id){const p=pivots[id];if(!p)return;p.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3());const lim=b.min.y+0.6*S;const rc=new THREE.Raycaster(new THREE.Vector3(c.x,b.max.y+1.2*S,c.z),new THREE.Vector3(0,-1,0));const others=objG.children.filter(o=>o!==p);const hit=rc.intersectObjects([room,...others],true).find(h=>h.face&&h.face.normal.clone().transformDirection(h.object.matrixWorld).y>0.5&&h.point.y<=lim);const y=hit?hit.point.y:world.localToWorld(new THREE.Vector3()).y;const lp=world.worldToLocal(new THREE.Vector3(c.x,y,c.z));p.position.y=Math.max(0,lp.y);updSelBox()}
+const selBox=new THREE.Box3Helper(new THREE.Box3(),0xf97316);selBox.visible=false;scene.add(selBox);
+const ring=new THREE.Mesh(new THREE.RingGeometry(0.86,1,64),new THREE.MeshBasicMaterial({color:0xf97316,transparent:true,depthWrite:false,depthTest:false}));ring.renderOrder=10;ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
+const scanRing=new THREE.Mesh(new THREE.RingGeometry(0.86,1,64),new THREE.MeshBasicMaterial({color:0x3d5fc4,transparent:true,depthWrite:false,depthTest:false}));scanRing.renderOrder=11;scanRing.rotation.x=-Math.PI/2;scanRing.visible=false;scene.add(scanRing);
+
+const loader=new GLTFLoader();const cache={};
+function loadM(m){if(!cache[m])cache[m]=fetch('./models/'+m+'.json').then(r=>{if(!r.ok)throw new Error(m+' '+r.status);return r.json()}).then(j=>{const s=atob(j.glb),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return loader.parseAsync(u.buffer,'')}).then(g=>{const sc=g.scene;sc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});const b=new THREE.Box3().setFromObject(sc);return {sc,b}});return cache[m]}
+async function makePivot(m){const {sc,b}=await loadM(m);const inner=sc.clone(true);inner.traverse(o=>{if(o.isMesh)o.material=o.material.clone()});const c=b.getCenter(new THREE.Vector3());inner.position.set(-c.x,-b.min.y,-c.z);const p=new THREE.Group();p.add(inner);p.userData.size=b.getSize(new THREE.Vector3());return p}
+
+/* ---------- state ---------- */
+let scn,pivots={},sel=null,mode='edit',learnerCam=false,pack=0;
+const KEY='rehearse.scn.v1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(scn))}catch(e){}}
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1&&Array.isArray(s.objs))return s}catch(e){}return null}
+
+async function buildRoom(){
+ for(let x=0;x<5;x++)for(let z=0;z<4;z++){const {sc}=await loadM('floorFull');const f=sc.clone(true);f.position.set(x,0,-z);room.add(f)}
+ for(let x=0;x<5;x++){const {sc}=await loadM(x%2?'wallWindow':'wall');const w=sc.clone(true);w.position.set(x,0,-3.95);room.add(w)}
+ for(let z=0;z<4;z++){const {sc}=await loadM('wall');const w=sc.clone(true);w.position.set(-0.05,0,-z);w.rotation.y=Math.PI/2;room.add(w)}
+ for(const [x,z] of [[1,-2.8],[2,-2.8],[3.4,-1.5]]){const {sc}=await loadM('lampSquareCeiling');const l=sc.clone(true);l.position.set(x,2.3,z);room.add(l)}
+}
+function syncFromPivot(id){if(!id||!pivots[id])return;const p=pivots[id],o=scn.objs.find(x=>x.id===id);if(!o)return;o.p=[+p.position.x.toFixed(3),+p.position.y.toFixed(3),+p.position.z.toFixed(3)];o.r=+p.rotation.y.toFixed(4);delete o.c;updSelBox()}
+async function addPivot(o){const p=await makePivot(o.m);const s=o.s||1;p.scale.setScalar(s);
+ if(o.c&&!o.p){const sz=p.userData.size.clone().multiplyScalar(s);const k=Math.abs(Math.cos(o.r||0))>0.5?(Math.cos(o.r||0)>0?1:-1):1;o.p=[o.c[0]+k*sz.x/2,o.c[1],o.c[2]-k*sz.z/2];delete o.c}
+ p.position.fromArray(o.p);p.rotation.y=o.r||0;p.userData.id=o.id;objG.add(p);pivots[o.id]=p;return p}
+async function loadScn(s){scn=s;for(const id in pivots){objG.remove(pivots[id])}pivots={};sel=null;tc.detach();selBox.visible=false;
+ await Promise.all(scn.objs.map(addPivot));$('scnName').value=scn.name||'';setOpt();renderSel();renderSteps();save()}
+const nm=o=>o.name||(NAME[o.m]?NAME[o.m][lang==='pt'?0:1]:o.m);
+
+/* ---------- camera ---------- */
+function editorCam(){cam.position.set(3.05*S,1.75*S,-0.2*S);orbit.target.set(1.4*S,0.4*S,-2.7*S);orbit.update()}
+function playView(){cam.position.set(3.35*S,1.45*S,-0.55*S);orbit.target.set(1.55*S,0.35*S,-2.85*S);orbit.update()}
+function learnerView(){cam.position.set(1.45*S,0.80*S,-2.35*S);orbit.target.set(1.3*S,0.5*S,-3.6*S);orbit.update()}
+function resize(){if(R.xr.isPresenting)return;const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(view);
+
+/* ---------- library ---------- */
+const thumbs={};let thumbR=null;
+async function thumb(m){if(thumbs[m])return thumbs[m];if(!thumbR){thumbR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});thumbR.setSize(200,156);thumbR.outputColorSpace=THREE.SRGBColorSpace;thumbR.toneMapping=THREE.ACESFilmicToneMapping}
+ const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0xffffff,0x887766,2.3));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(2,3,3);s.add(d);const {sc,b}=await loadM(m);s.add(sc.clone(true));const c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3()).length();const k=new THREE.PerspectiveCamera(30,200/156,0.01,50);k.position.copy(c).add(new THREE.Vector3(0.7,0.55,1).multiplyScalar(z*1.45));k.lookAt(c);thumbR.render(s,k);thumbs[m]=thumbR.domElement.toDataURL();return thumbs[m]}
+function renderTabs(){$('tabs').innerHTML=T[lang].packs.map((p,i)=>`<button class="tab${i===pack?' on':''}" data-i="${i}">${p}</button>`).join('')}
+async function renderLib(){const g=$('lib');const items=LIB.filter(r=>r[1]===pack);$('libCount').textContent=items.length+' '+t('objects');
+ g.innerHTML=items.map(r=>`<div class="it" draggable="true" tabindex="0" role="button" data-m="${r[0]}" data-s="${r[4]||1}"><img alt="" data-m="${r[0]}"><div>${lang==='pt'?r[2]:r[3]}</div></div>`).join('');
+ for(const im of g.querySelectorAll('img')){im.src=await thumb(im.dataset.m)}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;pack=+b.dataset.i;renderTabs();renderLib()});
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function hitAt(cx,cy,targets){const r=cv.getBoundingClientRect();ndc.set(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);return ray.intersectObjects(targets,true)[0]}
+async function placeNew(m,s,cx,cy){const r=cv.getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}
+ const h=hitAt(cx,cy,[room,objG]);let p=h?world.worldToLocal(h.point.clone()):new THREE.Vector3(2,0,-1.5);if(h&&h.face){const nrm=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(nrm.y<0.5)p.y=0}
+ p.x=Math.min(4.8,Math.max(0.1,p.x));p.z=Math.min(-0.1,Math.max(-3.8,p.z));
+ const o={id:'u'+Date.now().toString(36),m,p:[+p.x.toFixed(3),+p.y.toFixed(3),+p.z.toFixed(3)],r:0,s:+s||1,name:null};scn.objs.push(o);await addPivot(o);select(o.id);save()}
+$('lib').addEventListener('click',e=>{const it=e.target.closest('.it');if(it)placeNew(it.dataset.m,it.dataset.s)});
+$('lib').addEventListener('keydown',e=>{const it=e.target.closest('.it');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();placeNew(it.dataset.m,it.dataset.s)}});
+$('lib').addEventListener('dragstart',e=>{const it=e.target.closest('.it');if(it){e.dataTransfer.setData('text/plain',it.dataset.m+'|'+it.dataset.s);e.dataTransfer.effectAllowed='copy'}});
+view.addEventListener('dragover',e=>{e.preventDefault()});
+view.addEventListener('drop',e=>{e.preventDefault();const d=(e.dataTransfer.getData('text/plain')||'').split('|');if(d[0])placeNew(d[0],d[1],e.clientX,e.clientY)});
+
+/* ---------- selection & inspector ---------- */
+function pivotOf(obj){while(obj&&obj.parent!==objG)obj=obj.parent;return obj&&obj.userData.id}
+function updSelBox(){if(!sel||!pivots[sel]){selBox.visible=false;return}selBox.box.setFromObject(pivots[sel]);selBox.visible=mode==='edit'}
+function select(id){sel=id&&pivots[id]?id:null;if(sel&&mode==='edit')tc.attach(pivots[sel]);else tc.detach();updSelBox();renderSel();renderSteps()}
+function renderSel(){if(!scn)return;const o=sel&&scn.objs.find(x=>x.id===sel);$('selNone').hidden=!!o;$('selBox').hidden=!o;const si=o?scn.steps.findIndex(s=>s.o===o.id):-1;
+ if(o){$('selName').value=nm(o);$('selStep').textContent=si>=0?t('isStep',{n:si+1}):t('addStep');$('selStep').disabled=si>=0}
+ $('stepSec').hidden=si<0;if(si>=0){$('stepK').textContent=t('stepOf',{n:si+1,m:scn.steps.length});$('stepText').value=scn.steps[si].x}}
+$('selName').addEventListener('input',e=>{const o=scn.objs.find(x=>x.id===sel);if(o){o.name=e.target.value;renderSteps();save()}});
+$('selStep').addEventListener('click',()=>{const o=scn.objs.find(x=>x.id===sel);if(!o||scn.steps.some(s=>s.o===o.id))return;scn.steps.push({o:o.id,x:(lang==='pt'?'Toca em: ':'Touch: ')+nm(o).toLowerCase()});renderSel();renderSteps();save();$('stepText').focus();$('stepText').select()});
+$('stepText').addEventListener('input',e=>{const i=scn.steps.findIndex(s=>s.o===sel);if(i>=0){scn.steps[i].x=e.target.value;const tt=$('steps').querySelector('.tt[data-i="'+i+'"]');if(tt)tt.textContent=e.target.value;save()}});
+let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5||tc.dragging)return;down=null;const h=hitAt(e.clientX,e.clientY,[objG]);const id=h?pivotOf(h.object):null;if(mode==='edit')select(id);else choose(id)});
+$('tMove').onclick=()=>{tc.setMode('translate');tc.showY=true;$('tMove').classList.add('on');$('tRot').classList.remove('on')};
+$('tRot').onclick=()=>{tc.setMode('rotate');tc.showX=false;tc.showZ=false;tc.showY=true;$('tRot').classList.add('on');$('tMove').classList.remove('on')};
+$('tMove').addEventListener('click',()=>{tc.showX=true;tc.showZ=true});
+$('tDel').onclick=()=>{if(!sel)return;const id=sel;select(null);objG.remove(pivots[id]);delete pivots[id];scn.objs=scn.objs.filter(o=>o.id!==id);scn.steps=scn.steps.filter(s=>s.o!==id);renderSteps();save()};
+$('tDup').onclick=async()=>{const o=scn.objs.find(x=>x.id===sel);if(!o)return;syncFromPivot(sel);const c={...o,id:'u'+Date.now().toString(36),p:[o.p[0]+0.3,o.p[1],o.p[2]+0.2]};scn.objs.push(c);await addPivot(c);select(c.id);save()};
+$('tSnap').onclick=()=>{snapOn=!snapOn;$('tSnap').classList.toggle('on',snapOn);if(snapOn&&sel){dropOnSurface(sel);syncFromPivot(sel);save()}};
+$('tCam').onclick=()=>{learnerCam=!learnerCam;learnerCam?learnerView():editorCam();$('tCam').textContent=learnerCam?t('camE'):t('cam')};
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(mode==='edit'){if(e.key==='Delete'||e.key==='Backspace'){$('tDel').click()}else if(e.key==='w')$('tMove').click();else if(e.key==='e')$('tRot').click()}else if(scn.scan){if(e.key===' '){e.preventDefault();scanNext()}else if(e.key==='Enter'){e.preventDefault();choose(scanList[scanI])}}});
+
+/* ---------- steps ---------- */
+async function renderSteps(){if(!scn)return;const box=$('steps');if(!scn.steps.length){box.innerHTML=`<div class="empty">${t('noSteps')}</div>`;return}
+ box.innerHTML=scn.steps.map((s,i)=>{const o=scn.objs.find(x=>x.id===s.o);return `<div class="st${s.o===sel?' on':''}" data-o="${s.o}" tabindex="0" role="button"><span class="n">${i+1}</span><div><div class="tt"></div><div class="ob"></div></div><div class="ar"><button data-a="u" aria-label="up">▲</button><button data-a="d" aria-label="down">▼</button><button data-a="x" aria-label="remove">✕</button></div></div>`}).join('');
+ [...box.children].forEach((c,i)=>{const s=scn.steps[i],o=scn.objs.find(x=>x.id===s.o);const tt=c.querySelector('.tt');tt.textContent=s.x;tt.contentEditable='true';tt.spellcheck=true;tt.dataset.i=i;c.querySelector('.ob').textContent=o?nm(o):'?'})}
+$('steps').addEventListener('input',e=>{const tt=e.target.closest('.tt');if(!tt)return;const st=scn.steps[+tt.dataset.i];if(!st)return;st.x=tt.textContent;if(st.o===sel)$('stepText').value=st.x;save()});
+$('steps').addEventListener('keydown',e=>{if(e.target.closest('.tt')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('steps').addEventListener('click',e=>{const c=e.target.closest('.st');if(!c)return;if(e.target.closest('.tt')){sel=c.dataset.o;if(pivots[sel]&&mode==='edit')tc.attach(pivots[sel]);updSelBox();renderSel();[...$('steps').children].forEach(x=>x.classList.toggle('on',x.dataset.o===sel));return}const i=scn.steps.findIndex(s=>s.o===c.dataset.o);const a=e.target.dataset.a;
+ if(a==='u'&&i>0)[scn.steps[i-1],scn.steps[i]]=[scn.steps[i],scn.steps[i-1]];else if(a==='d'&&i<scn.steps.length-1)[scn.steps[i+1],scn.steps[i]]=[scn.steps[i],scn.steps[i+1]];else if(a==='x')scn.steps.splice(i,1);else{select(c.dataset.o);return}
+ renderSteps();renderSel();save()});
+
+/* ---------- options ---------- */
+function setOpt(){$('oVoice').setAttribute('aria-pressed',!!scn.voice);$('oScan').setAttribute('aria-pressed',!!scn.scan);$('oCalm').setAttribute('aria-pressed',!!scn.calm);$('bCalm').classList.toggle('on',!!scn.calm);document.body.classList.toggle('calm',!!scn.calm);document.body.classList.toggle('scan',!!scn.scan);renderLv()}
+function renderLv(){if(!scn)return;document.querySelectorAll('#lv button').forEach(b=>b.classList.toggle('on',+b.dataset.v===scn.lv));$('lvHelp').textContent=t('lvH'+scn.lv)}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scn.lv=+b.dataset.v;renderLv();save();if(mode==='play')showStep()});
+const tog=k=>()=>{scn[k]=!scn[k];setOpt();save();if(mode==='play'){if(k==='scan')resetScan();showStep()}};
+$('oVoice').onclick=tog('voice');$('oScan').onclick=tog('scan');$('oCalm').onclick=tog('calm');$('bCalm').onclick=tog('calm');
+$('scnName').addEventListener('input',e=>{scn.name=e.target.value;save()});
+$('bLang').onclick=()=>{lang=lang==='pt'?'en':'pt';try{localStorage.setItem('rehearse.lang',lang)}catch(e){}applyText();if(mode==='play')showStep()};
+
+/* ---------- play ---------- */
+let si=0,tries=0,extra=0,t0=0,finished=false,scanList=[],scanI=0;
+let actx=null;function beep(ok){if(scn.calm&&!ok)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=ok?660:300;g.gain.setValueAtTime(0.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(scn.calm?0.05:0.15,actx.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+(ok?0.35:0.25));o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+0.4);if(ok){const o2=actx.createOscillator(),g2=actx.createGain();o2.frequency.value=880;g2.gain.setValueAtTime(0.0001,actx.currentTime+0.12);g2.gain.exponentialRampToValueAtTime(scn.calm?0.04:0.12,actx.currentTime+0.14);g2.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+0.5);o2.connect(g2).connect(actx.destination);o2.start(actx.currentTime+0.12);o2.stop(actx.currentTime+0.55)}}catch(e){}}
+function say(x){if(!scn.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=lang==='pt'?'pt-PT':'en-GB';u.rate=scn.calm?0.85:0.95;speechSynthesis.speak(u)}catch(e){}}
+function setMode(m){mode=m;document.body.classList.toggle('play',m==='play');$('mEdit').classList.toggle('on',m==='edit');$('mPlay').classList.toggle('on',m==='play');grid.visible=m==='edit';
+ if(m==='play'){tc.detach();selBox.visible=false;learnerCam?learnerView():playView();startTask()}else{clearHl();ring.visible=false;scanRing.visible=false;if(!learnerCam)editorCam();select(sel)}
+ requestAnimationFrame(resize)}
+$('mEdit').onclick=()=>setMode('edit');$('mPlay').onclick=()=>setMode('play');
+function startTask(){if(document.activeElement)document.activeElement.blur();si=0;tries=0;extra=0;finished=false;t0=performance.now();resetScan();showStep()}
+function resetScan(){scanList=[...new Set(scn.steps.map(s=>s.o))].filter(id=>pivots[id]).sort((a,b)=>pivots[a].position.x-pivots[b].position.x);scanI=0;placeScan()}
+function scanNext(){if(!scanList.length)return;scanI=(scanI+1)%scanList.length;placeScan()}
+function placeScan(){const p=scan()&&pivots[scanList[scanI]];scanRing.visible=!!p&&mode==='play'&&!finished;if(p)ringAt(scanRing,p,1.25)}
+const scan=()=>scn&&scn.scan;
+function ringAt(r,p,k){const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());r.position.set(c.x,b.min.y+0.01,c.z);r.scale.setScalar(Math.max(z.x,z.z)*0.62*k+0.06)}
+let hl=null;function clearHl(){if(hl){hl.traverse(o=>{if(o.isMesh&&o.material.emissive)o.material.emissive.setHex(0)});hl=null}}
+function showStep(){const card=$('cR');card.innerHTML='';clearHl();ring.visible=false;
+ if(!scn.steps.length){$('cS').textContent='';$('cT').textContent=t('noSteps');$('cF').textContent='';$('cD').innerHTML='';return}
+ if(finished){$('cS').textContent='';$('cT').textContent=t('done');$('cF').textContent=t('doneF',{m:scn.steps.length,s:Math.round((performance.now()-t0)/1000),e:extra});$('cD').innerHTML=scn.steps.map(()=>'<span class="d"></span>').join('');
+  card.innerHTML=`<button class="p" id="again">${t('restart')}</button><button id="toEd">${t('back')}</button>`;$('again').onclick=startTask;$('toEd').onclick=()=>setMode('edit');scanRing.visible=false;vrPanel();return}
+ const s=scn.steps[si];$('cS').textContent=t('stepOf',{n:si+1,m:scn.steps.length});$('cT').textContent=s.x;$('cF').textContent='';
+ $('cD').innerHTML=scn.steps.map((_,i)=>`<span class="${i<si?'d':i===si?'a':''}"></span>`).join('');
+ const p=pivots[s.o];const lv=Math.min(2,scn.lv+(tries>=2?1:0));
+ if(p&&lv>=1){ringAt(ring,p,1);ring.visible=true}
+ if(p&&lv>=2){hl=p;p.traverse(o=>{if(o.isMesh&&o.material.emissive)o.material.emissive.setHex(0xf97316)})}
+ placeScan();say(s.x);vrPanel()}
+function choose(id){if(mode!=='play'||finished||!scn.steps.length||!id)return;const s=scn.steps[si];
+ if(id===s.o){beep(true);$('cF').textContent=t('well');si++;tries=0;if(si>=scn.steps.length){finished=true;setTimeout(showStep,700)}else setTimeout(showStep,700);vrPanel(t('well'))}
+ else{tries++;extra++;beep(false);$('cF').textContent=t('again');if(tries===2)showStep();vrPanel(t('again'))}}
+
+/* ---------- VR ---------- */
+const pc=document.createElement('canvas');pc.width=1024;pc.height=360;const ptx=new THREE.CanvasTexture(pc);ptx.colorSpace=THREE.SRGBColorSpace;
+const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.387),new THREE.MeshBasicMaterial({map:ptx,transparent:true}));panel.visible=false;scene.add(panel);
+function vrPanel(fb){const g=pc.getContext('2d');g.clearRect(0,0,1024,360);g.fillStyle='rgba(255,255,255,0.95)';g.beginPath();g.roundRect(8,8,1008,344,48);g.fill();g.textAlign='center';
+ g.fillStyle='#4a5570';g.font='36px "Atkinson Hyperlegible",sans-serif';g.fillText(finished?'':($('cS').textContent||''),512,72);
+ g.fillStyle='#101828';g.font='bold 64px "Atkinson Hyperlegible",sans-serif';const txt=$('cT').textContent||'';g.fillText(txt.length>30?txt.slice(0,30)+'…':txt,512,170);
+ g.fillStyle='#1f3a8a';g.font='40px "Atkinson Hyperlegible",sans-serif';g.fillText(fb||($('cF').textContent||''),512,250);
+ const n=scn.steps.length;for(let i=0;i<n;i++){g.fillStyle=finished||i<si?'#22a06b':i===si?'#f97316':'#d5dbea';g.beginPath();g.arc(512+(i-(n-1)/2)*44,305,14,0,7);g.fill()}ptx.needsUpdate=true}
+const ctrls=[0,1].map(i=>{const c=R.xr.getController(i);const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-4)]),new THREE.LineBasicMaterial({color:0xf97316}));c.add(ln);scene.add(c);
+ c.addEventListener('select',()=>{if(scan()){choose(scanList[scanI]);return}const m=new THREE.Matrix4().extractRotation(c.matrixWorld);ray.ray.origin.setFromMatrixPosition(c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(m);const h=ray.intersectObjects([objG],true)[0];choose(h?pivotOf(h.object):null)});
+ c.addEventListener('squeeze',()=>{if(scan())scanNext()});return c});
+R.xr.addEventListener('sessionstart',()=>{world.position.set(-1.3*S,0,2.55*S);sun.position.set(6,10,6);R.shadowMap.enabled=false;panel.position.set(0,1.75,-1.15);panel.visible=true;if(mode!=='play')setMode('play');else showStep()});
+R.xr.addEventListener('sessionend',()=>{world.position.set(0,0,0);R.shadowMap.enabled=true;panel.visible=false;resize()});
+$('bVR').onclick=async()=>{if(!navigator.xr){toast(t('noVR'));return}try{const ok=await navigator.xr.isSessionSupported('immersive-vr');if(!ok){toast(t('noVR'));return}const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});R.xr.setReferenceSpaceType('local-floor');await R.xr.setSession(s)}catch(e){toast(t('vrBlocked'))}};
+function toast(x){if(mode==='play'){$('cF').textContent=x}else{openDlg();$('dMsg').textContent=x}}
+
+/* ---------- file dialog ---------- */
+function openDlg(){$('dlgTxt').value=JSON.stringify(scn,null,1);$('dMsg').textContent='';$('dlg').classList.add('open');$('dClose').focus()}
+$('bMenu').onclick=openDlg;$('dClose').onclick=()=>$('dlg').classList.remove('open');
+$('dlg').addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('open')});
+$('dCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('dlgTxt').value);$('dMsg').textContent=t('copied')}catch(e){$('dlgTxt').select()}};
+$('dSave').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('dlgTxt').value],{type:'application/json'}));a.download=(scn.name||'rehearse').replace(/[^\w\- ]+/g,'').trim()+'.json';document.body.appendChild(a);a.click();a.remove();$('dMsg').textContent=t('dl')}catch(e){$('dMsg').textContent=t('dl')}};
+async function useText(x){try{const s=JSON.parse(x);if(s.v!==1||!Array.isArray(s.objs)||!Array.isArray(s.steps))throw 0;await loadScn(s);$('dMsg').textContent=t('applied')}catch(e){$('dMsg').textContent=t('bad')}}
+$('dApply').onclick=()=>useText($('dlgTxt').value);
+$('dFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)useText(await f.text());e.target.value=''});
+$('dReset').onclick=async()=>{await loadScn(defaultScn());$('dlgTxt').value=JSON.stringify(scn,null,1);$('dMsg').textContent=t('applied')};
+
+/* ---------- loop & start ---------- */
+const clock=new THREE.Clock();
+R.setAnimationLoop(()=>{const k=clock.getElapsedTime();if(ring.visible)ring.material.opacity=scn&&scn.calm?0.8:0.55+0.4*Math.sin(k*3);if(scanRing.visible)scanRing.material.opacity=0.9;
+ if(hl&&!(scn&&scn.calm)){const v=0.25+0.2*Math.sin(k*3);hl.traverse(o=>{if(o.isMesh&&o.material.emissive)o.material.emissiveIntensity=v})}
+ if(!R.xr.isPresenting)orbit.update();R.render(scene,cam)});
+window.REHEARSE={drop:(id,x,y,z)=>{pivots[id].position.set(x,y,z);pivots[id].updateMatrixWorld(true);dropOnSurface(id);return +pivots[id].position.y.toFixed(3)},pos:id=>{const p=pivots[id];if(!p)return null;const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3()).project(cam),r=cv.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height]}};
+(async()=>{try{applyText();editorCam();resize();await buildRoom();await loadScn(loadSaved()||defaultScn());$('loading').remove();renderLib()}catch(e){const l=$('loading');if(l)l.textContent=(lang==='pt'?'Não foi possível carregar a cena: ':'Could not load the scene: ')+(e&&e.message||e)}})();
+}

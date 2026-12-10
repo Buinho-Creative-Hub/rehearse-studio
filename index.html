@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REHEARSE Studio</title>
+<meta name="claude:search" content="A small scene editor for building virtual-reality rehearsals of real workplaces, like a simplified game engine made for schools. You drag 3D objects from a library into a café, turn some of them into the steps of a task, and then play the task on screen or in a VR headset with support levels, calm mode, voice and single-switch scanning. Dark editor interface with library, 3D viewport, inspector and a row of task steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working tool for teachers and vocational students — calm, practical, no pitch
+   IDEA: a simplified game-engine editor (library, viewport, inspector, timeline) that switches into a play mode
+   PICTURE: the live 3D café itself, filling the centre
+   COLOUR and TYPE: dark slate workspace, deep blue #1f3a8a for state, one orange #f97316 for "next step"; Inter for the editor, Atkinson Hyperlegible for learner-facing text
+   LAYOUT: library left, viewport centre, inspector right, steps along the bottom; play mode hides the editor and shows one instruction card */
+:root{color-scheme:dark;--bg:#1e2127;--panel:#23262d;--deep:#15171b;--line:#2f343e;--ink:#e6e9ee;--soft:#9aa3b2;--blue:#1f3a8a;--blue2:#3d5fc4;--or:#f97316;--ok:#22a06b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{height:52px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--deep);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;color:#fff;white-space:nowrap}.logo b{color:var(--or)}
+#scnName{background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 8px;color:var(--soft);min-width:120px;flex:1;max-width:340px}
+#scnName:hover,#scnName:focus{border-color:var(--line);color:var(--ink)}
+.sp{flex:1}
+.tb{min-height:36px;padding:0 12px;border-radius:8px;background:#2a2f38;border:1px solid #363c47;font-weight:600;white-space:nowrap}
+.tb.on{background:var(--blue);border-color:var(--blue2);color:#fff}
+.tb.or{background:var(--or);border-color:var(--or);color:#fff}
+.tb[disabled]{opacity:.45;cursor:not-allowed}
+.seg{display:flex;border:1px solid #363c47;border-radius:8px;overflow:hidden}
+.seg button{min-height:36px;padding:0 12px;background:#2a2f38;border:0;font-weight:600}
+.seg button.on{background:var(--blue);color:#fff}
+@media(max-width:760px){.top{flex-wrap:wrap;height:auto;padding:8px}.hide-s{display:none}}
+</style>
+<header class="top">
+  <span class="logo">REHEARSE <b>Studio</b></span>
+  <input id="scnName" aria-label="Scenario name" value="">
+  <span class="sp"></span>
+  <div class="seg" role="group"><button id="mEdit" class="on" data-t="edit">Editar</button><button id="mPlay" data-t="play">Jogar</button></div>
+  <button class="tb hide-s" id="bCalm" data-t="calm">Modo calmo</button>
+  <button class="tb or" id="bVR" data-t="vr">Entrar nos óculos</button>
+  <button class="tb hide-s" id="bMenu" data-t="file">Ficheiro</button>
+  <button class="tb" id="bLang">EN</button>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:250px minmax(0,1fr) 290px;height:calc(100% - 52px - 150px)}
+body.play .main{grid-template-columns:minmax(0,1fr)}
+body.play .lib,body.play .insp{display:none}
+body.play .bot{display:none}
+body.play .main{height:calc(100% - 52px)}
+.pan{background:var(--panel);overflow:auto}
+.pan h3{margin:0;padding:10px 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;position:sticky;top:0;background:var(--panel);z-index:2}
+.tabs{display:flex;gap:4px;padding:8px 10px;flex-wrap:wrap}
+.tab{padding:5px 9px;border-radius:6px;background:#2a2f38;border:0;color:#aab2c0;font-size:12px}
+.tab.on{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 12px}
+.it{background:#2b2f37;border:1px solid #353b46;border-radius:8px;padding:6px;text-align:center;font-size:12px;color:#c6ccd6;cursor:grab;user-select:none}
+.it:hover{border-color:var(--blue2)}
+.it img{width:100%;height:78px;object-fit:contain;display:block;background:radial-gradient(#3a404c,#2b2f37 70%);border-radius:6px;margin-bottom:4px;pointer-events:none}
+.hint{font-size:12px;color:var(--soft);padding:0 12px 12px}
+@media(max-width:760px){.main{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;height:auto}.pan{max-height:220px}body{overflow:auto}}
+</style>
+<div class="main">
+<aside class="pan lib">
+  <h3><span data-t="library">Biblioteca</span><span id="libCount"></span></h3>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="lib"></div>
+  <p class="hint" data-t="libHint">Arrasta um objeto para a cena, ou clica para o pôr no centro.</p>
+</aside>
+
+<style>
+.view{position:relative;background:#11141a;overflow:hidden}
+.view canvas{display:block;width:100%;height:100%;touch-action:none}
+.vbar{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.vbar button{min-height:34px;padding:0 10px;border-radius:7px;background:#15171bd9;border:1px solid #363c47;font-size:12.5px}
+.vbar button.on{background:#1f3a8ae6;border-color:var(--blue2);color:#fff}
+body.play .vbar{display:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:15px;background:#11141a}
+.card{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(560px,92%);padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.95);color:#101828;text-align:center;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.3);display:none}
+body.play .card{display:block}
+.card .s{font-size:14px;color:#4a5570;letter-spacing:.03em}
+.card .t{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.15;margin-top:4px}
+.card .f{font-size:16px;margin-top:6px;min-height:22px;color:#1f3a8a}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.dots span{width:12px;height:12px;border-radius:50%;background:#d5dbea}.dots span.d{background:var(--ok)}.dots span.a{background:var(--or);width:28px;border-radius:6px}
+.card .row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.card .row button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #d5dbea;background:#fff;color:#101828;font-family:inherit;font-size:16px}
+.card .row button.p{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sw{position:absolute;left:16px;bottom:16px;display:none;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(16,24,40,.8);color:#fff;font-family:"Atkinson Hyperlegible",sans-serif}
+body.play.scan .sw{display:flex}
+.sw i{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd2a8,#f97316 60%,#c2540b);flex:none}
+body.calm .view canvas{filter:saturate(.45) brightness(1.04)}
+</style>
+<section class="view" id="view">
+  <canvas id="c" aria-label="3D scene"></canvas>
+  <div class="loading" id="loading">A carregar a cafetaria…</div>
+  <div class="vbar" id="vbar">
+    <button id="tMove" class="on" data-t="move">Mover</button>
+    <button id="tRot" data-t="rotate">Rodar</button>
+    <button id="tSnap" class="on" data-t="snap">Pousar na superfície</button>
+    <button id="tDup" data-t="dup">Duplicar</button>
+    <button id="tDel" data-t="del">Apagar</button>
+    <button id="tCam" data-t="cam">Vista do aluno</button>
+  </div>
+  <div class="card" id="card" aria-live="polite">
+    <div class="s" id="cS"></div><div class="t" id="cT"></div><div class="f" id="cF"></div>
+    <div class="dots" id="cD"></div>
+    <div class="row" id="cR"></div>
+  </div>
+  <div class="sw"><i></i><span data-t="swHint">Espaço: passar ao objeto seguinte · Enter: escolher</span></div>
+</section>
+
+<style>
+.insp{border-left:1px solid var(--line)}
+.sec{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sec .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.f2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0}
+.f2 label{color:var(--soft)}
+.in{width:100%;background:#1a1c21;border:1px solid #353b46;border-radius:7px;padding:7px 9px;font-size:14px}
+textarea.in{resize:vertical;min-height:54px}
+.lv{display:flex;gap:4px}.lv button{flex:1;min-height:34px;border-radius:7px;border:0;background:#2a2f38;font-size:12px}.lv button.on{background:var(--blue);color:#fff}
+.tg{width:42px;height:24px;border-radius:12px;border:0;background:#444b57;position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.tg[aria-pressed=true]{background:var(--blue2)}.tg[aria-pressed=true]::after{left:21px}
+.wide{width:100%;min-height:40px;border-radius:8px;border:1px solid var(--blue2);background:var(--blue);color:#fff;font-weight:600;margin-top:6px}
+.muted{color:var(--soft);font-size:13px}
+</style>
+<aside class="pan insp">
+  <h3 data-t="inspector">Inspetor</h3>
+  <div class="sec" id="selSec">
+    <div class="k" data-t="selected">Objeto selecionado</div>
+    <div id="selNone" class="muted" data-t="selNone">Clica num objeto da cena.</div>
+    <div id="selBox" hidden>
+      <input class="in" id="selName" aria-label="Object name">
+      <button class="wide" id="selStep" data-t="addStep">+ Tornar passo da tarefa</button>
+    </div>
+  </div>
+  <div class="sec" id="stepSec" hidden>
+    <div class="k" id="stepK"></div>
+    <label class="muted" for="stepText" data-t="instr">Instrução (o que o aluno ouve e lê)</label>
+    <textarea class="in" id="stepText"></textarea>
+  </div>
+  <div class="sec">
+    <div class="k" data-t="support">Nível de apoio</div>
+    <div class="lv" id="lv"><button data-v="0" data-t="lv0">Livre</button><button data-v="1" data-t="lv1">Passo a passo</button><button data-v="2" data-t="lv2">Destaque</button></div>
+    <p class="muted" id="lvHelp" style="margin:8px 0 0"></p>
+  </div>
+  <div class="sec">
+    <div class="k" data-t="access">Acesso</div>
+    <div class="f2"><label for="oVoice" data-t="voice">Ler as instruções em voz alta</label><button class="tg" id="oVoice" aria-pressed="true"></button></div>
+    <div class="f2"><label for="oScan" data-t="scan">Botão adaptado (varrimento)</label><button class="tg" id="oScan" aria-pressed="false"></button></div>
+    <div class="f2"><label for="oCalm" data-t="calmL">Modo calmo</label><button class="tg" id="oCalm" aria-pressed="false"></button></div>
+  </div>
+</aside>
+</div>
+
+<style>
+.bot{height:150px;background:#1a1c21;border-top:1px solid var(--line);padding:10px 12px;overflow-x:auto}
+.bot .hd{display:flex;gap:10px;align-items:center;margin-bottom:8px;white-space:nowrap}
+.bot .hd b{color:#fff}
+.steps{display:flex;gap:8px;align-items:stretch}
+.st{width:210px;flex:none;background:#262a32;border:1px solid #353b46;border-radius:10px;padding:8px;display:flex;gap:8px;cursor:pointer}
+.st.on{border-color:var(--or);background:#3a2a1d}
+.st .n{width:26px;height:26px;border-radius:50%;background:#353b46;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.st.on .n{background:var(--or)}
+.st .tt{cursor:text;border-radius:4px;padding:0 2px;outline:none}.st .tt:focus{background:#1a1c21;box-shadow:0 0 0 1px var(--blue2)}.st .tt:hover{background:#30353f}
+.st .tt{font-weight:600;font-size:13px;color:#eef1f5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.st .ob{font-size:11.5px;color:var(--soft)}
+.st .ar{display:flex;flex-direction:column;gap:2px;margin-left:auto}
+.st .ar button{width:24px;height:22px;border-radius:5px;border:0;background:#353b46;font-size:11px;line-height:1}
+.empty{color:var(--soft);padding:10px}
+</style>
+<footer class="bot">
+  <div class="hd"><b data-t="task">Tarefa</b><span class="muted" data-t="taskHint">cada passo = um objeto + uma instrução · clica para editar</span></div>
+  <div class="steps" id="steps"></div>
+</footer>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:20;padding:16px}
+.dlg.open{display:grid}
+.dlg .box{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.dlg h2{margin:0 0 6px;font-size:20px}
+.dlg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dlg textarea{height:140px;font:12px/1.4 ui-monospace,monospace}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box">
+    <h2 id="dlgT" data-t="file">Ficheiro</h2>
+    <p class="muted" data-t="fileHelp">O cenário guarda-se sozinho neste navegador. Para o passar a outro computador, copia o texto abaixo ou carrega um ficheiro.</p>
+    <textarea class="in" id="dlgTxt" aria-label="Scenario JSON"></textarea>
+    <div class="acts">
+      <button class="tb" id="dCopy" data-t="copy">Copiar</button>
+      <button class="tb" id="dSave" data-t="saveFile">Descarregar ficheiro</button>
+      <label class="tb" style="display:inline-grid;place-items:center"><span data-t="load">Carregar ficheiro</span><input type="file" id="dFile" accept=".json,application/json" hidden></label>
+      <button class="tb" id="dApply" data-t="apply">Usar o texto</button>
+      <button class="tb" id="dReset" data-t="reset">Voltar ao exemplo</button>
+      <span class="sp"></span>
+      <button class="tb on" id="dClose" data-t="close">Fechar</button>
+    </div>
+    <p class="muted" id="dMsg" aria-live="polite"></p>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
