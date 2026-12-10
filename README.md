@@ -8,6 +8,6 @@ Editor simples tipo motor de jogos para a candidatura REHEARSE (KA220-VET, AE Al
 - Artefacto privado: https://claude.ai/artifact/23bSZ6opt2x4YQMMjLyWFE (no iframe dos artefactos a VR pode estar bloqueada; para os Quest é preciso alojar em HTTPS, ex.: GitHub Pages).
 
 ## Try it
-Online: https://buinho-creative-hub.github.io/rehearse-studio/ — open it in the Meta Quest browser and press «Entrar em VR».
+Online: https://vr.buinho.pt (also https://buinho-creative-hub.github.io/rehearse-studio/) — open it in the Meta Quest browser and press «Entrar em VR».
 
 3D models: Kenney Furniture Kit (CC0). Engine: three.js (MIT). Prototype by Buinho FabLab, Messejana, for the REHEARSE Erasmus+ KA220-VET proposal.
