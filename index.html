@@ -46,6 +46,7 @@ button{cursor:pointer}
   <div class="seg" role="group"><button id="mEdit" class="on" data-t="edit">Editar</button><button id="mPlay" data-t="play">Jogar</button></div>
   <button class="tb hide-s" id="bCalm" data-t="calm">Modo calmo</button>
   <button class="tb or" id="bVR" data-t="vr">Entrar nos óculos</button>
+  <button class="tb" id="bSit" data-t="sit">Situações</button>
   <button class="tb hide-s" id="bMenu" data-t="file">Ficheiro</button>
   <button class="tb" id="bLang">EN</button>
 </header>
@@ -101,7 +102,7 @@ body.calm .view canvas{filter:saturate(.45) brightness(1.04)}
 </style>
 <section class="view" id="view">
   <canvas id="c" aria-label="3D scene"></canvas>
-  <div class="loading" id="loading">A carregar a cafetaria…</div>
+  <div class="loading" id="loading">A carregar a cena…</div>
   <div class="vbar" id="vbar">
     <button id="tMove" class="on" data-t="move">Mover</button>
     <button id="tRot" data-t="rotate">Rodar</button>
@@ -141,6 +142,10 @@ textarea.in{resize:vertical;min-height:54px}
     <div id="selBox" hidden>
       <input class="in" id="selName" aria-label="Object name">
       <button class="wide" id="selStep" data-t="addStep">+ Tornar passo da tarefa</button>
+      <label class="muted ff" for="selFx" data-t="fx">Efeito</label>
+      <select class="in" id="selFx"><option value="" data-t="fx0">Nenhum</option><option value="steam" data-t="fxSteam">Vapor (a ferver)</option><option value="smoke" data-t="fxSmoke">Fumo (a queimar)</option></select>
+      <label class="muted ff" for="selFxBy" id="selFxByL" data-t="fxBy" hidden>O efeito para quando o aluno usar:</label>
+      <select class="in" id="selFxBy" hidden></select>
     </div>
   </div>
   <div class="sec" id="stepSec" hidden>
@@ -148,7 +153,7 @@ textarea.in{resize:vertical;min-height:54px}
     <label class="muted" for="stepText" data-t="instr">Instrução (o que o aluno ouve e lê)</label>
     <textarea class="in" id="stepText"></textarea>
     <label class="muted" for="stepAct" data-t="act">Ação do aluno</label>
-    <select class="in" id="stepAct"><option value="touch" data-t="aTouch">Tocar</option><option value="open" data-t="aOpen">Abrir</option><option value="carry" data-t="aCarry">Levar para…</option></select>
+    <select class="in" id="stepAct"><option value="touch" data-t="aTouch">Tocar</option><option value="open" data-t="aOpen">Abrir</option><option value="close" data-t="aClose">Fechar</option><option value="carry" data-t="aCarry">Levar para…</option></select>
     <label class="muted" for="stepTgt" id="stepTgtL" data-t="tgt" hidden>Para onde</label>
     <select class="in" id="stepTgt" hidden></select>
   </div>
@@ -237,7 +242,22 @@ textarea.in{resize:vertical;min-height:54px}
     <p class="muted" id="iMsg" aria-live="polite"></p>
   </div>
 </div>
+<div class="dlg" id="sit" role="dialog" aria-modal="true" aria-labelledby="sitT">
+  <div class="box">
+    <h2 id="sitT" data-t="sitT">Escolher uma situação</h2>
+    <p class="muted" data-t="sitHelp"></p>
+    <div class="sits" id="sitList"></div>
+    <div class="acts"><span class="sp"></span><button class="tb on" id="sClose" data-t="close">Fechar</button></div>
+  </div>
+</div>
+<style>
+#sit .box{width:min(780px,100%);max-height:92vh;overflow:auto}
+.sits{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.sc{text-align:left;padding:12px;border-radius:10px;background:#2b2f37;border:1px solid #353b46;cursor:pointer;display:flex;flex-direction:column;gap:5px;color:#c6ccd6;font-family:inherit}
+.sc:hover,.sc:focus{border-color:var(--blue2);outline:none}.sc.on{border-color:var(--or);background:#3a2a1d}
+.sc b{color:#fff;font-size:15px;line-height:1.25}.sc span{font-size:12.5px;line-height:1.35}.sc em{font-style:normal;font-size:11.5px;color:var(--or)}
+</style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
-<script type="module" src="./app.js?v=0.3"></script>
+<script type="module" src="./app.js?v=0.4"></script>
 </body>
 </html>

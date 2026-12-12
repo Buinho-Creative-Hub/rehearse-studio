@@ -25,3 +25,18 @@ Online: https://vr.buinho.pt (also https://buinho-creative-hub.github.io/rehears
 - Ao importar: nome, altura real em cm (a escala é acertada sozinha), cor para OBJ/STL sem cor, «rodar para ficar de pé» (ligado por defeito no STL, que vem com Z para cima), «pode agarrar-se» e «é um recipiente».
 - Os modelos ficam no IndexedDB do navegador (o cenário em localStorage só guarda a lista). «Ficheiro → Descarregar/Copiar» inclui os modelos em base64 (`lib[].b64`), por isso o ficheiro do cenário leva tudo para outro computador ou para os óculos.
 - Apagar da biblioteca (×) só é possível quando o objeto já não está na cena.
+
+## v0.4 — situações e biblioteca alargada (12 Dez 2026)
+- Botão **«Situações»**: 7 pontos de partida, cada um com a sua cena e tarefa, e as alterações guardadas por situação neste navegador (`rehearse.sit.<id>`). «Ficheiro → Voltar ao exemplo» repõe a situação em uso. Os objetos da turma passam de uma situação para a outra.
+  1. Cafetaria da escola · Abrir o balcão (6 passos, a de sempre)
+  2. Cozinha de casa · Fazer uma sandes (9) — pão, queijo e tomate empilham-se no prato e vão juntos para a mesa
+  3. Cozinha · Sai fumo do fogão (5) — fumo e vapor que param quando o aluno desliga o fogão; tapar, exaustor, afastar o pano, pedir ajuda
+  4. Depois do lanche · Arrumar a cozinha (8)
+  5. Lavandaria · Pôr a roupa a lavar (7) — separar brancos/cor, abrir, encher, detergente, fechar, ligar
+  6. Mercearia · Fazer as compras (6) — lista, cesto, caixa, multibanco
+  7. Casa de banho · Lavar as mãos (5)
+- **Biblioteca** de ~45 para ~180 objetos em 8 separadores (Cozinha, Comida, Utensílios, Lavandaria e WC, Quarto e sala, Loja e armazém, Decoração, Da turma): Kenney Furniture Kit completo + Kenney Food Kit 2.0 (CC0; prefixo `f_`, tamanho real acertado por `FOODL`) + objetos simples feitos em código (roupa, cestos, detergente, lista, multibanco, telemóvel, pano, sabonete…).
+- Nova ação **«Fechar»** (frigorífico, máquina de lavar). Portas: nos frigoríficos altos abre a porta do frigorífico, não a do congelador.
+- **Efeitos** no Inspetor: vapor (a ferver) ou fumo (a queimar) num objeto, e qual o objeto que o aluno tem de usar para o efeito parar.
+- Pousar coisas: empilham-se (sandes) e o que está dentro/em cima viaja com o recipiente (cesto, prato); tampas ficam por cima; recipientes que se agarram (cestos, panelas, saco) aceitam objetos também na VR livre.
+- `_build/build_models.py` converte os GLB da Kenney em `models/*.json` e embute a textura do Food Kit (que vem num PNG à parte). Fonte usada: cópia CC0 dos kits em `biligsoft/free-rehab-hub` (o kenney.nl não está acessível a partir da sessão).
