@@ -52,3 +52,4 @@ Online: https://vr.buinho.pt (also https://buinho-creative-hub.github.io/rehears
 - Verde quando é o sítio certo do passo (níveis «Passo a passo» e «Destaque»); azul-claro para qualquer outro sítio. No nível «Livre» é sempre azul, para não dar a resposta.
 - No ecrã: depois de escolher o objeto, passar o rato por cima de um destino mostra o mesmo fantasma e a caixa.
 - A pré-visualização usa exatamente a mesma regra que a largada (`planDrop` + `placeSpot` + `surfaceAt`), por isso o que se vê é o que acontece.
+- Editor (v0.7): ao arrastar um objeto com «Pousar na superfície» ligado, o anel, a linha e o fantasma mostram sempre, em tempo real, onde ele vai cair quando se larga.
