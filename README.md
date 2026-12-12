@@ -40,3 +40,9 @@ Online: https://vr.buinho.pt (also https://buinho-creative-hub.github.io/rehears
 - **Efeitos** no Inspetor: vapor (a ferver) ou fumo (a queimar) num objeto, e qual o objeto que o aluno tem de usar para o efeito parar.
 - Pousar coisas: empilham-se (sandes) e o que está dentro/em cima viaja com o recipiente (cesto, prato); tampas ficam por cima; recipientes que se agarram (cestos, panelas, saco) aceitam objetos também na VR livre.
 - `_build/build_models.py` converte os GLB da Kenney em `models/*.json` e embute a textura do Food Kit (que vem num PNG à parte). Fonte usada: cópia CC0 dos kits em `biligsoft/free-rehab-hub` (o kenney.nl não está acessível a partir da sessão).
+
+## v0.5 — aparelhos que funcionam e queda suave (12 Dez 2026)
+- Tocar num aparelho (num passo «Tocar») liga-o ou desliga-o, com animação e som suave (sem som se a voz estiver desligada; mais baixo no modo calmo):
+  torneira (água a correr: lava-loiça e lavatórios), micro-ondas (luz e prato a rodar, 5 s, «ding»), máquina de café (café a cair, 4 s), placa/fogão (bicos acesos), máquina de lavar/secar (tambor a rodar e a vibrar), exaustor (luz), liquidificadora (vibra, 3 s), torradeira (resistências acesas, 4 s).
+- Inspetor: «Começa a funcionar (ligado)» para aparelhos que já estão ligados no início (ex.: a placa na situação do fumo).
+- Gravidade mais lenta: na VR, o que se larga cai até ao sítio com um terço da gravidade e um pequeno ressalto; no ecrã, os objetos deslizam num arco até ao destino. Modo calmo: mais devagar e sem ressalto.
