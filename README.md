@@ -46,3 +46,9 @@ Online: https://vr.buinho.pt (also https://buinho-creative-hub.github.io/rehears
   torneira (água a correr: lava-loiça e lavatórios), micro-ondas (luz e prato a rodar, 5 s, «ding»), máquina de café (café a cair, 4 s), placa/fogão (bicos acesos), máquina de lavar/secar (tambor a rodar e a vibrar), exaustor (luz), liquidificadora (vibra, 3 s), torradeira (resistências acesas, 4 s).
 - Inspetor: «Começa a funcionar (ligado)» para aparelhos que já estão ligados no início (ex.: a placa na situação do fumo).
 - Gravidade mais lenta: na VR, o que se larga cai até ao sítio com um terço da gravidade e um pequeno ressalto; no ecrã, os objetos deslizam num arco até ao destino. Modo calmo: mais devagar e sem ressalto.
+
+## v0.6 — onde vai ficar o que tenho na mão (12 Dez 2026)
+- Enquanto se segura um objeto (óculos), aparece em tempo real o sítio exato onde vai ficar se for largado: uma cópia transparente do objeto («fantasma»), um anel na superfície, uma linha da mão até lá e a caixa do destino demarcada.
+- Verde quando é o sítio certo do passo (níveis «Passo a passo» e «Destaque»); azul-claro para qualquer outro sítio. No nível «Livre» é sempre azul, para não dar a resposta.
+- No ecrã: depois de escolher o objeto, passar o rato por cima de um destino mostra o mesmo fantasma e a caixa.
+- A pré-visualização usa exatamente a mesma regra que a largada (`planDrop` + `placeSpot` + `surfaceAt`), por isso o que se vê é o que acontece.

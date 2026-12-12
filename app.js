@@ -155,7 +155,8 @@ const orbit=new OrbitControls(cam,cv);orbit.enableDamping=true;orbit.maxPolarAng
 const tc=new TransformControls(cam,cv);tc.setSize(0.8);scene.add(tc.getHelper());
 tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value){if(snapOn&&tc.mode==='translate')dropOnSurface(sel);const o=scn.objs.find(x=>x.id===sel);if(o)delete o.on;syncFromPivot(sel);save()}});
 let snapOn=true;
-function dropOnSurface(id){const p=pivots[id];if(!p)return;p.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3());const lim=b.min.y+0.6*S;const rc=new THREE.Raycaster(new THREE.Vector3(c.x,b.max.y+1.2*S,c.z),new THREE.Vector3(0,-1,0));const others=objG.children.filter(o=>o!==p);const hit=rc.intersectObjects([room,...others],true).find(h=>h.face&&h.face.normal.clone().transformDirection(h.object.matrixWorld).y>0.5&&h.point.y<=lim);const y=hit?hit.point.y:world.localToWorld(new THREE.Vector3()).y;const lp=world.worldToLocal(new THREE.Vector3(c.x,y,c.z));p.position.y=Math.max(0,lp.y);updSelBox()}
+function surfaceAt(cx,cz,minY,topY,excl){const lim=minY+0.6*S;const rc=new THREE.Raycaster(new THREE.Vector3(cx,topY+1.2*S,cz),new THREE.Vector3(0,-1,0));const others=objG.children.filter(o=>!excl.includes(o));const hit=rc.intersectObjects([room,...others],true).find(h=>h.face&&h.face.normal.clone().transformDirection(h.object.matrixWorld).y>0.5&&h.point.y<=lim);return hit?hit.point.y:world.localToWorld(new THREE.Vector3()).y}
+function dropOnSurface(id){const p=pivots[id];if(!p)return;p.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3());const y=surfaceAt(c.x,c.z,b.min.y,b.max.y,[p]);const lp=world.worldToLocal(new THREE.Vector3(c.x,y,c.z));p.position.y=Math.max(0,lp.y);updSelBox()}
 const selBox=new THREE.Box3Helper(new THREE.Box3(),0xf97316);selBox.visible=false;scene.add(selBox);
 const ring=new THREE.Mesh(new THREE.RingGeometry(0.86,1,64),new THREE.MeshBasicMaterial({color:0xf97316,transparent:true,depthWrite:false,depthTest:false}));ring.renderOrder=10;ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
 const scanRing=new THREE.Mesh(new THREE.RingGeometry(0.86,1,64),new THREE.MeshBasicMaterial({color:0x3d5fc4,transparent:true,depthWrite:false,depthTest:false}));scanRing.renderOrder=11;scanRing.rotation.x=-Math.PI/2;scanRing.visible=false;scene.add(scanRing);
@@ -368,6 +369,31 @@ function twTick(dt){for(let i=tw.length-1;i>=0;i--){const a=tw[i];a.t+=dt/a.dur;
  if(a.kind==='fall'){p.lerpVectors(a.from,a.to,u);p.y=a.from.y+(a.to.y-a.from.y)*u*u;if(u>=1){const b=(a.t-1)/(0.25/a.dur);if(a.bh&&b<1)p.y=a.to.y+Math.sin(Math.PI*b)*a.bh;else{p.copy(a.to);tw.splice(i,1)}}}
  else{const e=a.kind==='lift'?1-Math.pow(1-u,3):u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;p.lerpVectors(a.from,a.to,e);if(a.ah)p.y+=Math.sin(Math.PI*u)*a.ah;if(u>=1){p.copy(a.to);tw.splice(i,1)}}}}
 
+/* ---------- live landing preview while holding something ---------- */
+const ghostG=new THREE.Group();world.add(ghostG);
+const ghostMat=new THREE.MeshBasicMaterial({color:0x9ec5ff,transparent:true,opacity:0.38,depthWrite:false});
+const landRing=new THREE.Mesh(new THREE.RingGeometry(0.78,1,48),new THREE.MeshBasicMaterial({color:0x9ec5ff,transparent:true,opacity:0.85,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));landRing.rotation.x=-Math.PI/2;landRing.renderOrder=12;ghostG.add(landRing);
+const landDot=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:0x9ec5ff,transparent:true,opacity:0.22,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));landDot.rotation.x=-Math.PI/2;landDot.renderOrder=11;ghostG.add(landDot);
+const tgtBox=new THREE.Box3Helper(new THREE.Box3(),0x9ec5ff);tgtBox.material.transparent=true;tgtBox.material.depthTest=false;tgtBox.renderOrder=13;scene.add(tgtBox);
+const dropLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0x9ec5ff,transparent:true,opacity:0.7,depthTest:false}));dropLine.renderOrder=12;scene.add(dropLine);
+let ghost=null,ghostFor=null,mouseXY=null;
+[ghostG,tgtBox,dropLine].forEach(o=>{o.visible=false;noRay(o)});
+function previewHide(){ghostG.visible=false;tgtBox.visible=false;dropLine.visible=false}
+function ghostOf(id){if(ghostFor===id&&ghost)return ghost;if(ghost)ghostG.remove(ghost);const g=new THREE.Group();const inner=pivots[id].children[0].clone(true);inner.traverse(o=>{if(o.isMesh)o.material=ghostMat});g.add(inner);noRay(g);ghostG.add(g);ghost=g;ghostFor=id;return g}
+function preview(){if(mode!=='play'||finished||!holding||!pivots[holding]||scan()){previewHide();return}
+ const id=holding,p=pivots[id],o=objOf(id);let pl=null;
+ if(grabC)pl=planDrop(grabC,id);else{if(!mouseXY){previewHide();return}const h=hitAt(mouseXY[0],mouseXY[1],[objG]);const t=h?pivotOf(h.object):null;const s=scn.steps[si];pl=t&&t!==id?{tgt:t,place:canPlace(id,t),ok:!!(s&&s.o===id&&t===s.t)}:{tgt:null,place:false,ok:false};if(!pl.place){previewHide();return}}
+ const isOk=pl.ok&&scn.lv>=1,col=isOk?0x22c55e:0x9ec5ff;[ghostMat,landRing.material,landDot.material,tgtBox.material,dropLine.material].forEach(m=>m.color.setHex(col));
+ const g=ghostOf(id);let wv,rot;
+ if(pl.place){wv=placeSpot(id,pl.tgt,riders(id)).v;rot=0;tgtBox.box.setFromObject(pivots[pl.tgt]);tgtBox.visible=true}
+ else{p.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(p),org=p.getWorldPosition(new THREE.Vector3());wv=new THREE.Vector3(org.x,surfaceAt(org.x,org.z,b.min.y,b.max.y,[p]),org.z);if(world.worldToLocal(wv.clone()).y<0)wv.y=world.localToWorld(new THREE.Vector3()).y;rot=o.r||0;tgtBox.visible=false}
+ const lp=world.worldToLocal(wv.clone());g.position.copy(lp);g.rotation.set(0,rot,0);g.scale.setScalar(o.s||1);
+ const sz=p.userData.size,r=Math.max(sz.x,sz.z)*(o.s||1)*0.62+0.025;landRing.position.set(lp.x,lp.y+0.004,lp.z);landRing.scale.setScalar(r);landDot.position.copy(landRing.position);landDot.scale.setScalar(r*0.8);
+ const k=clock.getElapsedTime();landRing.material.opacity=scn.calm?0.75:0.6+0.3*Math.sin(k*5);
+ const from=new THREE.Box3().setFromObject(p).getCenter(new THREE.Vector3());dropLine.geometry.setFromPoints([from,wv.clone().add(new THREE.Vector3(0,0.01,0))]);dropLine.visible=!!grabC;
+ ghostG.visible=true}
+cv.addEventListener('pointermove',e=>{mouseXY=[e.clientX,e.clientY]});cv.addEventListener('pointerleave',()=>{mouseXY=null});
+
 /* ---------- play ---------- */
 let si=0,tries=0,extra=0,t0=0,finished=false,scanList=[],scanI=0,holding=null,grabC=null;
 const anims=[];
@@ -377,13 +403,14 @@ function dropRiders(p){[...p.children].filter(ch=>ch.userData&&ch.userData.id).f
 function riders(id){return Object.keys(pivots).filter(k=>k!==id&&(pivots[k].userData.in===id||pivots[k].userData.on===id))}
 function propHome(id){const o=scn.objs.find(x=>x.id===id),p=pivots[id];if(!o||!p)return;dropRiders(p);objG.attach(p);p.position.fromArray(o.p);p.rotation.set(0,o.r||0,0);p.scale.setScalar(o.s||1);p.userData.in=homeIn(id);p.userData.on=o.on&&pivots[o.on]?o.on:null}
 function homeIn(id){const o=scn.objs.find(x=>x.id===id);if(!o)return null;if(o.in&&pivots[o.in])return o.in;if(!isGrabM(o.m))return null;const p=pivots[id];p.updateMatrixWorld(true);const c=new THREE.Box3().setFromObject(p).getCenter(new THREE.Vector3());const k=scn.objs.find(x=>x.id!==id&&isCont(x.m)&&pivots[x.id]&&new THREE.Box3().setFromObject(pivots[x.id]).containsPoint(c));return k?k.id:null}
-function resetWorld(){holding=null;grabC=null;tw.length=0;for(const id in pivots){const h=pivots[id].userData.hinge;if(h)h.rotation.y=0;if(isGrabM((scn.objs.find(x=>x.id===id)||{}).m))propHome(id)}anims.length=0}
-function placeOn(item,tgt,kind='arc'){const p=pivots[item],c=pivots[tgt];if(!p||!c)return;const rs=riders(item);dropRiders(p);objG.attach(p);rs.forEach(r=>objG.attach(pivots[r]));const before=p.position.clone();p.rotation.set(0,0,0);p.scale.setScalar(objOf(item).s||1);
- const others=Object.keys(pivots).filter(k=>k!==item&&!rs.includes(k)&&(pivots[k].userData.in===tgt||pivots[k].userData.on===tgt));
+function resetWorld(){holding=null;grabC=null;tw.length=0;previewHide();for(const id in pivots){const h=pivots[id].userData.hinge;if(h)h.rotation.y=0;if(isGrabM((scn.objs.find(x=>x.id===id)||{}).m))propHome(id)}anims.length=0}
+function placeSpot(item,tgt,rs){const c=pivots[tgt];const others=Object.keys(pivots).filter(k=>k!==item&&!rs.includes(k)&&(pivots[k].userData.in===tgt||pivots[k].userData.on===tgt));
  c.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(c),cc=b.getCenter(new THREE.Vector3()),bz=b.getSize(new THREE.Vector3());const m=objOf(tgt).m;const inside=isCont(m)&&!LIDS.includes(objOf(item).m);let y,x=cc.x;
  if(inside){y=b.min.y+bz.y*(m==='trashcan'?0.55:isGrabM(m)?0.06:0.3);const n=others.length;if(n)x+=(n%2?1:-1)*Math.ceil(n/2)*Math.min(bz.x,bz.z)*0.2}
  else{y=b.max.y;for(const k of others){y=Math.max(y,new THREE.Box3().setFromObject(pivots[k]).max.y)}}
- p.position.copy(world.worldToLocal(new THREE.Vector3(x,y,cc.z)));p.userData.in=inside?tgt:null;p.userData.on=inside?null:tgt;
+ return {v:new THREE.Vector3(x,y,cc.z),inside}}
+function placeOn(item,tgt,kind='arc'){const p=pivots[item],c=pivots[tgt];if(!p||!c)return;const rs=riders(item);dropRiders(p);objG.attach(p);rs.forEach(r=>objG.attach(pivots[r]));const before=p.position.clone();p.rotation.set(0,0,0);p.scale.setScalar(objOf(item).s||1);
+ const sp=placeSpot(item,tgt,rs);p.position.copy(world.worldToLocal(sp.v));p.userData.in=sp.inside?tgt:null;p.userData.on=sp.inside?null:tgt;
  const d=p.position.clone().sub(before);rs.forEach(r=>pivots[r].position.add(d));tweenTo(p,before,p.position.clone(),kind);rs.forEach(r=>{const q=pivots[r];tweenTo(q,q.position.clone().sub(d),q.position.clone(),kind)})}
 function lift(id){const p=pivots[id];if(!p)return;p.position.y+=0.12}
 const isItem=(id,item)=>id===item||(pivots[item]&&pivots[item].userData.in===id);
@@ -411,7 +438,7 @@ function showStep(){const card=$('cR');card.innerHTML='';clearHl();ring.visible=
  if(p&&lv>=1){ringAt(ring,p,1);ring.visible=true}
  if(p&&lv>=2){hl=p;p.traverse(o=>{if(o.isMesh&&o.material.emissive)o.material.emissive.setHex(0xf97316)})}
  placeScan();say(s.x);vrPanel()}
-function good(){beep(true);fxStop(scn.steps[si]);$('cF').textContent=t('well');si++;tries=0;holding=null;grabC=null;if(si>=scn.steps.length){finished=true;setTimeout(showStep,700)}else setTimeout(showStep,700);vrPanel(t('well'))}
+function good(){previewHide();beep(true);fxStop(scn.steps[si]);$('cF').textContent=t('well');si++;tries=0;holding=null;grabC=null;if(si>=scn.steps.length){finished=true;setTimeout(showStep,700)}else setTimeout(showStep,700);vrPanel(t('well'))}
 function bad(){tries++;extra++;beep(false);$('cF').textContent=t('again');if(tries===2)showStep();vrPanel(t('again'))}
 function pick(id){holding=id;tries=0;beep(true);const s=scn.steps[si],tg=scn.objs.find(x=>x.id===s.t);const msg=t('nowTo',{x:tg?nm(tg).toLowerCase():''});showStep();$('cF').textContent=msg;vrPanel(msg);say(msg)}
 function choose(id){if(mode!=='play'||finished||!scn.steps.length||!id)return;const s=scn.steps[si],a=s.a||'touch';
@@ -448,15 +475,18 @@ function grab(c,id){const s=scn.steps[si];const inn=pivots[id].userData.in;if(in
  if(s&&s.a==='carry'&&s.o!==id&&scn.steps.slice(si).some(x=>x.a==='carry'&&x.o===id)){bad();buzz(c,0.8,120);return false}
  const p=pivots[id];riders(id).forEach(r=>p.attach(pivots[r]));p.userData.in=null;p.userData.on=null;grabC=c;holding=id;c.attach(p);p.position.set(0,-0.03,-0.1);p.rotation.set(0,0,0);buzz(c,0.6,60);
  if(s&&s.a==='carry'&&s.o===id)pick(id);else{beep(true);vrPanel()}return true}
-function release(c){const id=holding;if(!id)return;const p=pivots[id];const s=scn.steps[si];const step=s&&s.a==='carry'&&s.o===id;
+function canPlace(id,tgt){const s=scn.steps[si];if(!tgt||!pivots[tgt]||tgt===id)return false;if(s&&s.a==='carry'&&s.o===id&&tgt===s.t)return true;const m=objOf(tgt).m;return !!m&&(!isGrabM(m)||isCont(m))}
+function planDrop(c,id){const p=pivots[id],s=scn.steps[si],step=s&&s.a==='carry'&&s.o===id;const rs=riders(id);
  const pos=p.getWorldPosition(new THREE.Vector3());let tgt=null;
- const near=Object.keys(pivots).filter(k=>k!==id).map(k=>({k,b:new THREE.Box3().setFromObject(pivots[k])})).filter(o=>o.b.clone().expandByScalar(0.15).containsPoint(pos)).sort((x,y)=>x.b.getSize(V2).lengthSq()-y.b.getSize(V3).lengthSq())[0];
+ const near=Object.keys(pivots).filter(k=>k!==id&&!rs.includes(k)).map(k=>({k,b:new THREE.Box3().setFromObject(pivots[k])})).filter(o=>o.b.clone().expandByScalar(0.15).containsPoint(pos)).sort((x,y)=>x.b.getSize(V2).lengthSq()-y.b.getSize(V3).lengthSq())[0];
  if(step&&pivots[s.t]&&new THREE.Box3().setFromObject(pivots[s.t]).expandByScalar(0.2).containsPoint(pos))tgt=s.t;
  if(!tgt){const h=aimHits(c)[0];if(h)tgt=h.id}
  if(!tgt&&near)tgt=near.k;
- holding=null;grabC=null;buzz(c,0.4,40);
- if(step&&tgt===s.t){placeOn(id,s.t,'fall');good();return}
- if(tgt&&objOf(tgt).m&&(!isGrabM(objOf(tgt).m)||isCont(objOf(tgt).m)))placeOn(id,tgt,'fall');else{objG.attach(p);p.rotation.set(0,objOf(id).r||0,0);p.scale.setScalar(objOf(id).s||1);const f0=p.position.clone();dropOnSurface(id);const dz=p.position.clone().sub(f0);const rs=[...p.children].filter(ch=>ch.userData&&ch.userData.id);dropRiders(p);tweenTo(p,f0,p.position.clone(),'fall');rs.forEach(q=>tweenTo(q,q.position.clone().sub(dz),q.position.clone(),'fall'))}
+ return {tgt,place:canPlace(id,tgt),ok:!!(step&&tgt===s.t),step}}
+function release(c){const id=holding;if(!id)return;const p=pivots[id];const s=scn.steps[si];const pl=planDrop(c,id),step=pl.step,tgt=pl.tgt;
+ holding=null;grabC=null;buzz(c,0.4,40);previewHide();
+ if(pl.ok){placeOn(id,s.t,'fall');good();return}
+ if(pl.place)placeOn(id,tgt,'fall');else{objG.attach(p);p.rotation.set(0,objOf(id).r||0,0);p.scale.setScalar(objOf(id).s||1);const f0=p.position.clone();dropOnSurface(id);const dz=p.position.clone().sub(f0);const rs=[...p.children].filter(ch=>ch.userData&&ch.userData.id);dropRiders(p);tweenTo(p,f0,p.position.clone(),'fall');rs.forEach(q=>tweenTo(q,q.position.clone().sub(dz),q.position.clone(),'fall'))}
  if(step){bad();showStep()}else vrPanel()}
 const ctrls=[0,1].map(i=>{const c=R.xr.getController(i);const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),new THREE.LineBasicMaterial({color:0xf97316}));ln.scale.z=4;c.add(ln);c.userData.ln=ln;scene.add(c);
  c.addEventListener('connected',e=>{c.userData.src=e.data});c.addEventListener('disconnected',()=>{c.userData.src=null;if(grabC===c&&holding)propHome(holding),holding=null,grabC=null});
@@ -519,7 +549,7 @@ function alertLib(x){$('libCount').textContent=x;setTimeout(renderLib,2500)}
 const clock=new THREE.Clock();
 let lastK=0;R.setAnimationLoop(()=>{const k=clock.getElapsedTime(),dt=Math.min(0.05,k-lastK);lastK=k;twTick(dt);devTick(k);for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t=Math.min(1,a.t+0.04);const e=1-Math.pow(1-a.t,3);a.h.rotation.y=a.from+(a.to-a.from)*e;if(a.t>=1)anims.splice(i,1)}if(ring.visible)ring.material.opacity=scn&&scn.calm?0.8:0.55+0.4*Math.sin(k*3);if(scanRing.visible)scanRing.material.opacity=0.9;
  if(hl&&!(scn&&scn.calm)){const v=0.25+0.2*Math.sin(k*3);if(!hover.includes(hl.userData.id))hl.traverse(o=>{if(o.isMesh&&o.material.emissive)o.material.emissiveIntensity=v})}
- fxTick(k);vrHover();if(!R.xr.isPresenting)orbit.update();R.render(scene,cam)});
-window.REHEARSE={devOn:id=>devSet(id,true),devInfo:id=>{const d=dev[id];if(!d)return null;const out={on:d.on,k:d.k,size:pivots[id].userData.size.toArray()};if(d.parts.s){out.s=d.parts.s.position.toArray();out.len=d.parts.s.geometry.parameters.height}out.top=topVertex(pivots[id]).toArray();return out},cam:(x,y,z,a,b,c)=>{cam.position.set(x,y,z);orbit.target.set(a,b,c);orbit.update()},look:id=>{const p=pivots[id];if(!p)return;const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3()).length();orbit.target.copy(c);cam.position.copy(c).add(new THREE.Vector3(0.25,0.35,1).multiplyScalar(Math.max(z,0.5)*1.6));orbit.update()},vr:{ctrls,candidate,aimHits,THREE,get mode(){return mode},get piv(){return pivots}},get scn(){return scn},world,sit:id=>switchSit(id),fx:()=>Object.keys(fxG),choose:id=>choose(id),state:()=>({si,holding,finished}),drop:(id,x,y,z)=>{pivots[id].position.set(x,y,z);pivots[id].updateMatrixWorld(true);dropOnSurface(id);return +pivots[id].position.y.toFixed(3)},pos:id=>{const p=pivots[id];if(!p)return null;const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3()).project(cam),r=cv.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height]}};
+ fxTick(k);vrHover();preview();if(!R.xr.isPresenting)orbit.update();R.render(scene,cam)});
+window.REHEARSE={pv:()=>{let e=null;try{preview()}catch(x){e=String(x)}const c=ctrls[0];return {e,h:holding,gc:!!grabC,g:ghostG.visible,box:tgtBox.visible,line:dropLine.visible,plan:grabC?planDrop(grabC,holding):null,hand:holding?pivots[holding].getWorldPosition(new THREE.Vector3()).toArray():null}},vrHold:(id,x,y,z,pt)=>{const c=ctrls[0];c.position.set(x,y,z);c.rotation.set(pt??-0.5,0,0);c.updateMatrix();c.updateMatrixWorld(true);return grab(c,id)},vrMove:(x,y,z,pt)=>{const c=ctrls[0];c.position.set(x,y,z);c.rotation.set(pt??-0.5,0,0);c.updateMatrix();c.updateMatrixWorld(true)},vrRelease:()=>release(ctrls[0]),devOn:id=>devSet(id,true),devInfo:id=>{const d=dev[id];if(!d)return null;const out={on:d.on,k:d.k,size:pivots[id].userData.size.toArray()};if(d.parts.s){out.s=d.parts.s.position.toArray();out.len=d.parts.s.geometry.parameters.height}out.top=topVertex(pivots[id]).toArray();return out},cam:(x,y,z,a,b,c)=>{cam.position.set(x,y,z);orbit.target.set(a,b,c);orbit.update()},look:id=>{const p=pivots[id];if(!p)return;const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3()).length();orbit.target.copy(c);cam.position.copy(c).add(new THREE.Vector3(0.25,0.35,1).multiplyScalar(Math.max(z,0.5)*1.6));orbit.update()},vr:{ctrls,candidate,aimHits,THREE,get mode(){return mode},get piv(){return pivots}},get scn(){return scn},world,sit:id=>switchSit(id),fx:()=>Object.keys(fxG),choose:id=>choose(id),state:()=>({si,holding,finished}),drop:(id,x,y,z)=>{pivots[id].position.set(x,y,z);pivots[id].updateMatrixWorld(true);dropOnSurface(id);return +pivots[id].position.y.toFixed(3)},pos:id=>{const p=pivots[id];if(!p)return null;const b=new THREE.Box3().setFromObject(p),c=b.getCenter(new THREE.Vector3()).project(cam),r=cv.getBoundingClientRect();return [r.left+(c.x+1)/2*r.width,r.top+(1-c.y)/2*r.height]}};
 (async()=>{try{applyText();editorCam();resize();await buildRoom();await loadScn(loadSaved()||defaultScn());$('loading').remove();renderLib()}catch(e){const l=$('loading');if(l)l.textContent=(lang==='pt'?'Não foi possível carregar a cena: ':'Could not load the scene: ')+(e&&e.message||e)}})();
 }
